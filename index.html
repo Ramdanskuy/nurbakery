@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiNur Bakery & Cakes</title>
+  <meta name="description" content="Toko roti dan kue tradisional khas Indonesia di Belilas. Pilih donat, roti, kue, jajanan pasar, atau cookies, lalu pesan lewat WhatsApp. Buka setiap hari 06.00-21.00.">
+  <meta name="theme-color" content="#123f2e">
+  <link rel="icon" type="image/svg+xml" href="assets/image/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- My Style -->
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+  <!-- Kumpulan ikon (Feather Icons), dipakai dengan <use href="#i-nama"> -->
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.350-4.350"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720 12.840 12.840 0 0 0 .7 2.810 2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45 12.840 12.840 0 0 0 2.810.7A2 2 0 0 1 22 16.920z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.100 0 2 .9 2 2v12c0 1.100-.9 2-2 2H4c-1.100 0-2-.9-2-2V6c0-1.100.9-2 2-2zM22 6l-10 7L2 6"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.370A4 4 0 1 1 12.630 8 4 4 0 0 1 16 11.370zM17.500 6.500h.01"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.500a8.380 8.380 0 0 1-.9 3.800 8.500 8.500 0 0 1-7.600 4.700 8.380 8.380 0 0 1-3.800-.9L3 21l1.900-5.700a8.380 8.380 0 0 1-.9-3.800 8.500 8.500 0 0 1 4.700-7.600 8.380 8.380 0 0 1 3.800-.9h.5a8.480 8.480 0 0 1 8 8v.5z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#products">Langsung ke menu</a>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="wrap">
+      <a href="#home" class="logo">BiNur <span>Bakery</span></a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Navigasi utama">
+        <a href="#home">Beranda</a>
+        <a href="#products">Menu</a>
+        <a href="#about">Tentang kami</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="search-btn" class="icon-btn" aria-label="Cari produk"><svg class="icon"><use href="#i-search"/></svg></button>
+        <button type="button" class="icon-btn open-cart" aria-label="Buka keranjang">
+          <svg class="icon"><use href="#i-bag"/></svg>
+          <span class="cart-count" hidden>0</span>
+        </button>
+        <button type="button" id="menu-btn" class="icon-btn" aria-label="Buka navigasi" aria-expanded="false" aria-controls="site-nav"><svg class="icon"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- BERANDA -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <h1>Lengkapi menu acaramu dengan BiNur Bakery</h1>
+        <p>Roti dan kue tradisional khas Indonesia, dengan jaminan kualitas produk dan layanan.</p>
+        <div class="actions">
+          <a href="#products" class="btn btn-primary">Lihat menu</a>
+          <a href="#contact" class="btn btn-ghost wa-chat"><svg class="icon"><use href="#i-chat"/></svg>Tanya lewat WhatsApp</a>
+        </div>
+        <p class="hours"><strong class="open-status" hidden></strong><span>Setiap hari, 06.00-21.00 WIB</span></p>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/image/traditional-snack-product.jpg" alt="Klepon hijau bertabur kelapa parut di atas talenan kayu">
+      </div>
+      <!-- Parutan kelapa yang jatuh, diisi oleh script.js -->
+      <div class="flakes" aria-hidden="true"></div>
+    </section>
+
+    <!-- PRODUK
+         Ubah harga: ganti data-price (angka) DAN teks di class "price".
+         data-price kosong = harga perlu ditanyakan.
+         data-keywords = kata yang bisa ditemukan lewat pencarian (huruf kecil). -->
+    <section id="products" class="products">
+      <div class="wrap">
+        <div class="products-head">
+          <h2>Mau pesan apa hari ini?</h2>
+          <div class="search">
+            <label for="search-box">Cari produk</label>
+            <div class="search-field">
+              <svg class="icon"><use href="#i-search"/></svg>
+              <input type="search" id="search-box" placeholder="Contoh: klepon" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <div class="search-status" role="status" hidden>
+          <span></span>
+          <button type="button" class="link-btn" id="search-reset">Tampilkan semua</button>
+          <a class="link-btn" id="search-ask" target="_blank" rel="noopener" hidden>Tanya lewat WhatsApp</a>
+        </div>
+
+        <div class="product-grid">
+          <article class="card card-wide" data-id="traditional-snack" data-keywords="snack jajanan pasar kue tradisional lemper koci onde-onde klepon" data-name="Snack" data-price="">
+            <img src="assets/image/produk/traditional-snack-product.jpg" alt="Klepon bertabur kelapa parut" width="600" height="600">
+            <div class="card-body">
+              <div>
+                <h3>Snack</h3>
+                <p class="card-note">Jajanan pasar: lemper, koci, onde-onde, klepon</p>
+                <p class="price">Tanya harga</p>
+              </div>
+              <div class="card-action"></div>
+            </div>
+          </article>
+
+          <article class="card card-wide" data-id="cakes" data-keywords="cakes kue bolu" data-name="Kue" data-price="45000">
+            <img src="assets/image/produk/cakes-product.jpg" alt="Kue krim putih dengan hiasan buah merah" width="600" height="600">
+            <div class="card-body">
+              <div>
+                <h3>Kue</h3>
+                <p class="price">Rp 45.000</p>
+              </div>
+              <div class="card-action"></div>
+            </div>
+          </article>
+
+          <article class="card" data-id="donut" data-keywords="donuts donat" data-name="Donat" data-price="25000">
+            <img src="assets/image/produk/donut-product.jpg" alt="Donat berlapis glasir warna-warni" width="600" height="600" loading="lazy">
+            <div class="card-body">
+              <div>
+                <h3>Donat</h3>
+                <p class="price">Rp 25.000</p>
+              </div>
+              <div class="card-action"></div>
+            </div>
+          </article>
+
+          <article class="card" data-id="bread" data-keywords="bread roti" data-name="Roti" data-price="30000">
+            <img src="assets/image/produk/bread-product.jpg" alt="Aneka roti dalam keranjang anyaman" width="600" height="600" loading="lazy">
+            <div class="card-body">
+              <div>
+                <h3>Roti</h3>
+                <p class="price">Rp 30.000</p>
+              </div>
+              <div class="card-action"></div>
+            </div>
+          </article>
+
+          <article class="card" data-id="cookies" data-keywords="cookies kue kering" data-name="Cookies" data-price="">
+            <img src="assets/image/produk/cookies-product.jpg" alt="Sepiring cookies cokelat dan kacang" width="600" height="600" loading="lazy">
+            <div class="card-body">
+              <div>
+                <h3>Cookies</h3>
+                <p class="price">Tanya harga</p>
+              </div>
+              <div class="card-action"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARA PESAN -->
+    <section class="steps" aria-labelledby="steps-title">
+      <div class="wrap">
+        <h2 id="steps-title">Cara pesan</h2>
+        <ol>
+          <li><svg class="icon"><use href="#i-plus"/></svg><h3>Pilih produk</h3><p>Tambahkan produk dan atur jumlahnya.</p></li>
+          <li><svg class="icon"><use href="#i-bag"/></svg><h3>Periksa keranjang</h3><p>Lihat total dan tulis catatan untuk pesananmu.</p></li>
+          <li><svg class="icon"><use href="#i-chat"/></svg><h3>Kirim lewat WhatsApp</h3><p>Isi pesan sudah disiapkan, kamu tinggal mengirimnya.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TENTANG KAMI -->
+    <section id="about" class="about">
+      <div class="wrap">
+        <div class="about-text">
+          <h2>Jajanan pasar, roti, dan kue di satu toko</h2>
+          <p>BiNur Bakery & Cakes menyediakan berbagai kue dan roti tradisional khas Indonesia seperti lemper, koci, onde-onde, klepon, dan jajanan pasar lainnya.</p>
+          <p>Kami menjamin kualitas produk dan layanan bagi pelanggan setia kami.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <div class="contact-info">
+          <h2>Ada pertanyaan? Hubungi kami</h2>
+          <ul>
+            <li><svg class="icon"><use href="#i-pin"/></svg><div><h3>Alamat</h3><a href="https://www.google.com/maps/search/?api=1&query=Jl.+Lintas+Timur+Belilas" target="_blank" rel="noopener">Jl. Lintas Timur Belilas</a></div></li>
+            <li><svg class="icon"><use href="#i-phone"/></svg><div><h3>Telepon & WhatsApp</h3><a href="tel:+6282291587485">082291587485</a></div></li>
+            <li><svg class="icon"><use href="#i-mail"/></svg><div><h3>Email</h3><a href="mailto:binurbakery@gmail.com">binurbakery@gmail.com</a></div></li>
+            <li><svg class="icon"><use href="#i-instagram"/></svg><div><h3>Instagram</h3><p>BiNurBakery</p></div></li>
+          </ul>
+        </div>
+
+        <form class="contact-form">
+          <div class="field">
+            <label for="name">Nama</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="phone">Telepon <span>(opsional)</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="email">Email <span>(opsional)</span></label>
+              <input type="email" id="email" name="email" autocomplete="email">
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">Pesan</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <button class="btn btn-primary"><svg class="icon"><use href="#i-chat"/></svg>Kirim lewat WhatsApp</button>
+          <p class="form-status" role="status" hidden>WhatsApp dibuka di tab baru. Tidak muncul? <a target="_blank" rel="noopener">Buka WhatsApp</a></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="#home" class="logo">BiNur <span>Bakery</span></a>
+          <p>Roti dan kue tradisional khas Indonesia untuk melengkapi menu acaramu.</p>
+          <a href="#contact" class="btn btn-primary wa-chat"><svg class="icon"><use href="#i-chat"/></svg>Chat WhatsApp</a>
+        </div>
+
+        <nav aria-labelledby="footer-nav-title">
+          <h2 id="footer-nav-title">Jelajahi</h2>
+          <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#products">Menu</a></li>
+            <li><a href="#about">Tentang kami</a></li>
+            <li><a href="#contact">Kontak</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2>Kontak</h2>
+          <ul>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=Jl.+Lintas+Timur+Belilas" target="_blank" rel="noopener">Jl. Lintas Timur Belilas</a></li>
+            <li><a href="tel:+6282291587485">082291587485</a></li>
+            <li><a href="mailto:binurbakery@gmail.com">binurbakery@gmail.com</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Jam buka</h2>
+          <p>Setiap hari<br>06.00-21.00 WIB</p>
+          <p><strong class="open-status" hidden></strong></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2026</span> BiNur Bakery & Cakes</p>
+        <p>Dibuat oleh <a href="https://github.com/Ramdanskuy" target="_blank" rel="noopener">Muhammad Ramdan</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bar keranjang di HP, muncul saat keranjang terisi -->
+  <button type="button" class="cart-bar open-cart" hidden>
+    <span class="cart-bar-count"></span>
+    <span class="cart-bar-total"></span>
+  </button>
+
+  <!-- KERANJANG -->
+  <dialog class="cart" aria-labelledby="cart-title">
+    <div class="cart-panel">
+      <div class="cart-head">
+        <h2 id="cart-title">Keranjang</h2>
+        <button type="button" class="icon-btn close-cart" aria-label="Tutup keranjang"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="cart-empty">
+        <p>Keranjang masih kosong. Pilih produk dulu, ya.</p>
+        <a href="#products" class="btn btn-primary close-cart">Lihat menu</a>
+      </div>
+      <div class="cart-scroll">
+        <ul class="cart-items"></ul>
+        <div class="field cart-order-note">
+          <label for="order-note">Catatan pesanan <span>(opsional)</span></label>
+          <textarea id="order-note" rows="3" placeholder="Contoh: untuk acara hari Sabtu, diambil jam 8 pagi"></textarea>
+        </div>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total"><span>Total</span><strong></strong></div>
+        <p class="cart-note" hidden>Belum termasuk produk yang harganya perlu ditanyakan.</p>
+        <a class="btn btn-primary checkout-btn" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>Pesan lewat WhatsApp</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dibacakan oleh pembaca layar saat isi keranjang berubah -->
+  <p class="sr-only" id="cart-live" role="status"></p>
+
+  <!-- Javascript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

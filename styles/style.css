@@ -1,0 +1,1192 @@
+/* Warna utama website. Ganti di sini, seluruh halaman ikut berubah. */
+:root {
+  --pandan: #123f2e;
+  --pandan-soft: #e3f0dc;
+  --pandan-line: #bdd3b8;
+  --orange: #ee9333;
+  --orange-hover: #f7a950;
+  --ink: #1c2a22;
+  --muted: #55645b;
+  --brown: #8f4308;
+  --white: #fff;
+
+  --font-title: 'Caprasimo', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  --gutter: max(5vw, 20px);
+  --header: 72px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  color-scheme: light;
+  scroll-padding-top: var(--header);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font: 1rem/1.6 var(--font-body);
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button, input, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+h1, h2 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.9rem);
+  color: var(--pandan);
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* BAGIAN UMUM */
+.wrap {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+section,
+.site-footer {
+  padding: clamp(56px, 7vw, 104px) var(--gutter);
+}
+
+.icon-sprite,
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 26px;
+  border-radius: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color .2s;
+}
+
+.btn-primary {
+  background: var(--orange);
+  color: #241303;
+}
+
+.btn-primary:hover {
+  background: var(--orange-hover);
+}
+
+.btn-ghost {
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / .45);
+}
+
+.btn-ghost:hover {
+  background: rgb(255 255 255 / .12);
+}
+
+.icon-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+
+.link-btn {
+  min-height: 44px;
+  color: var(--pandan);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 30;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--orange);
+  color: #241303;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.field label span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border: 1.5px solid #8ba08f;
+  border-radius: 14px;
+  background: var(--white);
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--pandan);
+  outline: 3px solid rgb(238 147 51 / .5);
+  outline-offset: 0;
+}
+
+::placeholder {
+  color: #66756b;
+  opacity: 1;
+}
+
+/* HEADER */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-inline: var(--gutter);
+  background: var(--pandan);
+  color: var(--white);
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: var(--header);
+}
+
+.logo {
+  font: 1.6rem/1 var(--font-title);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--orange);
+}
+
+.site-nav {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.site-nav a {
+  padding: 10px 14px;
+  border-radius: 22px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color .2s;
+}
+
+.site-nav a:hover {
+  background: rgb(255 255 255 / .12);
+}
+
+.site-nav a[aria-current] {
+  background: var(--pandan-soft);
+  color: var(--pandan);
+}
+
+.header-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.header-actions .icon-btn:hover {
+  background: rgb(255 255 255 / .12);
+}
+
+#menu-btn {
+  display: none;
+}
+
+.cart-count {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  min-width: 22px;
+  padding-inline: 5px;
+  border-radius: 11px;
+  background: var(--orange);
+  color: #241303;
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+
+/* BERANDA */
+.hero {
+  position: relative;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: min(680px, calc(100svh - var(--header)));
+  padding: 0;
+  background: var(--pandan);
+  color: var(--white);
+}
+
+/* Tepi bergelombang seperti alas kue */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto -36px -1px;
+  height: 18px;
+  background: radial-gradient(circle at 50% 100%, var(--white) 17px, transparent 17.5px) 50% 0 / 36px 18px repeat-x;
+}
+
+.hero-text {
+  align-self: center;
+  /* Di atas parutan kelapa supaya teks tetap jelas */
+  position: relative;
+  z-index: 1;
+  /* Tepi kiri sejajar dengan .wrap */
+  padding: 56px clamp(24px, 4vw, 64px) 72px max(var(--gutter), (100vw - 1240px) / 2);
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 1.3rem + 3.7vw, 4.2rem);
+  line-height: 1.05;
+}
+
+.hero-text > p {
+  max-width: 30em;
+  margin-top: 20px;
+  font-size: 1.125rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.hero-text .hours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-size: 1rem;
+  margin-top: 28px;
+}
+
+.open-status::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: #8fdc8a;
+}
+
+.open-status.closed::before {
+  background: var(--orange);
+}
+
+.hero-photo {
+  overflow: hidden;
+  /* Foto tidak menentukan tinggi baris */
+  contain: size;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.flakes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flakes i {
+  position: absolute;
+  top: -30px;
+  width: 4px;
+  height: 20px;
+  border-radius: 4px 2px;
+  background: #f4f8ef;
+  opacity: 0;
+}
+
+/* PRODUK */
+.products-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px 48px;
+  margin-bottom: 32px;
+}
+
+.search {
+  flex: 0 1 380px;
+}
+
+.search label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.search-field {
+  position: relative;
+}
+
+.search-field .icon {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  color: var(--pandan);
+  pointer-events: none;
+}
+
+.search-field input {
+  padding-left: 50px;
+  border-radius: 25px;
+}
+
+.search-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  margin-bottom: 24px;
+}
+
+.search-status a {
+  display: inline-flex;
+  align-items: center;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+
+.card {
+  grid-column: span 2;
+}
+
+.card-wide {
+  grid-column: span 3;
+}
+
+.card > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+.card-wide > img {
+  aspect-ratio: 16 / 10;
+}
+
+/* Saat mencari, semua kartu berukuran sama */
+.product-grid.searching .card {
+  grid-column: span 2;
+}
+
+.product-grid.searching .card > img {
+  aspect-ratio: 4 / 3;
+}
+
+.card-body {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.card h3 {
+  font: 1.45rem/1.2 var(--font-title);
+  color: var(--pandan);
+}
+
+.card-note {
+  color: var(--muted);
+}
+
+.price {
+  color: var(--brown);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.card-action {
+  flex: none;
+}
+
+.add-to-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 8px 18px 8px 14px;
+  border-radius: 23px;
+  background: var(--pandan);
+  color: var(--white);
+  font-weight: 700;
+  transition: background-color .2s;
+}
+
+.add-to-cart:hover {
+  background: #1d5c44;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 23px;
+  background: var(--pandan-soft);
+  color: var(--pandan);
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+
+.stepper button:hover {
+  background: var(--pandan-line);
+}
+
+.stepper span {
+  min-width: 28px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Salinan foto yang terbang ke keranjang */
+.flying-photo {
+  position: fixed;
+  z-index: 25;
+  border-radius: 50%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* CARA PESAN */
+.steps {
+  background: var(--orange);
+  color: #241303;
+  padding-block: clamp(44px, 5vw, 72px);
+}
+
+.steps .wrap {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 32px 48px;
+}
+
+.steps h2 {
+  color: inherit;
+}
+
+.steps ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 32px;
+}
+
+.steps .icon {
+  width: 30px;
+  height: 30px;
+}
+
+.steps h3 {
+  margin-top: 10px;
+  font-size: 1.125rem;
+}
+
+/* TENTANG KAMI */
+.about {
+  display: grid;
+  align-items: center;
+  min-height: 560px;
+  background: #e9e5e0 url(../assets/image/bg-home.jpg) right center / cover no-repeat;
+}
+
+.about .wrap {
+  width: 100%;
+}
+
+.about-text {
+  width: 50%;
+  max-width: 560px;
+}
+
+.about-text p {
+  margin-top: 18px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+/* KONTAK */
+.contact {
+  background: var(--pandan-soft);
+}
+
+.contact .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 48px clamp(40px, 7vw, 104px);
+  align-items: start;
+}
+
+.contact-info ul {
+  display: grid;
+  gap: 22px;
+  margin-top: 36px;
+}
+
+.contact-info li {
+  display: flex;
+  gap: 16px;
+}
+
+.contact-info .icon {
+  width: 26px;
+  height: 26px;
+  margin-top: 2px;
+  color: var(--pandan);
+}
+
+.contact-info h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.contact-info li a,
+.contact-info li p {
+  font-size: 1.125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.contact-info li a {
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.contact-form {
+  display: grid;
+  gap: 20px;
+  padding: clamp(24px, 3.4vw, 44px);
+  border-radius: 28px;
+  background: var(--white);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 16px;
+}
+
+.form-status a {
+  font-weight: 700;
+}
+
+/* FOOTER */
+.site-footer {
+  position: relative;
+  padding-bottom: 28px;
+  background: var(--pandan);
+  color: var(--white);
+}
+
+/* Tepi bergelombang, sama seperti di beranda */
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 18px;
+  background: radial-gradient(circle at 50% 0, var(--pandan-soft) 17px, transparent 17.5px) 50% 0 / 36px 18px repeat-x;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.7fr .8fr 1.2fr .9fr;
+  gap: 44px clamp(24px, 4vw, 64px);
+}
+
+.footer-brand .logo {
+  font-size: 2.1rem;
+}
+
+.footer-brand p {
+  max-width: 24em;
+  margin: 16px 0 24px;
+}
+
+.site-footer h2 {
+  margin-bottom: 10px;
+  color: var(--orange);
+  font: 700 1.0625rem/1.5 var(--font-body);
+}
+
+.site-footer li a {
+  display: inline-block;
+  padding-block: 8px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.site-footer li a:hover,
+.footer-bottom a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-footer h2 + p {
+  margin: 8px 0 12px;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 32px;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / .22);
+  font-size: .9375rem;
+}
+
+.footer-bottom a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* BAR KERANJANG DI HP */
+.cart-bar {
+  display: none;
+}
+
+/* KERANJANG */
+.cart {
+  width: min(440px, 100%);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  border: 0;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.cart::backdrop {
+  background: rgb(8 28 20 / .6);
+}
+
+.cart-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.cart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 14px 24px;
+  background: var(--pandan);
+  color: var(--white);
+}
+
+.cart-head h2 {
+  color: inherit;
+  font-size: 1.6rem;
+}
+
+.cart-empty {
+  margin: auto;
+  padding: 24px;
+  text-align: center;
+}
+
+.cart-empty .btn {
+  margin-top: 20px;
+}
+
+.cart-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 24px 24px;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 84px 1fr auto;
+  gap: 4px 16px;
+  align-items: center;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--pandan-line);
+}
+
+.cart-item img {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.cart-item h3 {
+  font-size: 1.0625rem;
+}
+
+.cart-item .stepper {
+  margin-top: 8px;
+}
+
+.cart-item .stepper button {
+  width: 44px;
+  height: 44px;
+}
+
+.remove-item {
+  align-self: start;
+  color: var(--muted);
+}
+
+.remove-item:hover {
+  background: var(--pandan-soft);
+  color: var(--ink);
+}
+
+.cart-order-note {
+  margin-top: 22px;
+}
+
+.cart-footer {
+  padding: 18px 24px max(20px, env(safe-area-inset-bottom));
+  background: var(--pandan-soft);
+}
+
+.cart-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 1.125rem;
+}
+
+.cart-total strong {
+  font-size: 1.4rem;
+}
+
+.cart-note {
+  color: var(--muted);
+}
+
+.checkout-btn {
+  width: 100%;
+  margin-top: 14px;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .site-header .wrap {
+    justify-content: space-between;
+  }
+
+  #menu-btn {
+    display: grid;
+  }
+
+  .site-nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    flex-direction: column;
+    padding: 8px var(--gutter) 20px;
+    background: var(--pandan);
+    box-shadow: 0 16px 24px rgb(8 28 20 / .3);
+  }
+
+  .site-nav.active {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding: 13px 16px;
+    font-size: 1.125rem;
+  }
+
+  .steps .wrap,
+  .contact .wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1.3fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .card,
+  .card-wide,
+  .product-grid.searching .card {
+    grid-column: span 3;
+  }
+
+  /* Lima kartu dalam dua kolom: kartu pertama selebar halaman */
+  .product-grid:not(.searching) .card:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .card-wide:not(:first-child) > img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* HP */
+@media (max-width: 640px) {
+  :root {
+    --header: 64px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 300px;
+    min-height: 0;
+  }
+
+  .hero-text {
+    padding: 32px var(--gutter);
+  }
+
+  .actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .search {
+    flex-basis: 100%;
+  }
+
+  .product-grid {
+    gap: 28px 16px;
+  }
+
+  .card:not(:first-child) .card-body,
+  .searching .card .card-body {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card:not(:first-child) .card-action,
+  .card:not(:first-child) .add-to-cart,
+  .card:not(:first-child) .stepper,
+  .searching .card .card-action,
+  .searching .card .add-to-cart,
+  .searching .card .stepper {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .card:not(:first-child) .stepper,
+  .searching .card .stepper {
+    justify-content: space-between;
+  }
+
+  .card > img {
+    border-radius: 18px;
+  }
+
+  .steps ol {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    column-gap: 16px;
+  }
+
+  .steps li .icon {
+    grid-row: span 2;
+  }
+
+  .steps h3 {
+    margin-top: 0;
+  }
+
+  /* Teks di atas, foto roti di bawah */
+  .about {
+    display: block;
+    min-height: 0;
+    padding-bottom: 0;
+    background: #f1efec;
+  }
+
+  .about::after {
+    content: '';
+    display: block;
+    height: 300px;
+    margin: 36px calc(-1 * var(--gutter)) 0;
+    background: url(../assets/image/bg-home.jpg) right bottom / cover no-repeat;
+  }
+
+  .about-text {
+    width: auto;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form .btn {
+    padding-inline: 16px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1.35fr;
+    gap: 36px 20px;
+  }
+
+  .cart-bar:not([hidden]) {
+    position: fixed;
+    inset: auto 12px max(12px, env(safe-area-inset-bottom));
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    padding: 12px 22px;
+    border-radius: 28px;
+    border: 2px solid var(--white);
+    background: var(--pandan);
+    color: var(--white);
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgb(8 28 20 / .35);
+  }
+
+  /* Ruang agar bar tidak menutupi footer */
+  body:has(.cart-bar:not([hidden])) .site-footer {
+    padding-bottom: 100px;
+  }
+}
+
+/* GERAKAN, hanya jika pengunjung tidak meminta gerakan dikurangi */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .card > img {
+    transition: scale .35s, rotate .35s;
+  }
+
+  .card:hover > img {
+    scale: 1.03;
+    rotate: -1deg;
+  }
+
+  .btn,
+  .add-to-cart {
+    transition: background-color .2s, translate .2s;
+  }
+
+  .btn:hover,
+  .add-to-cart:hover {
+    translate: 0 -2px;
+  }
+
+  .btn:active,
+  .add-to-cart:active {
+    translate: 0 1px;
+  }
+
+  /* Pembuka halaman */
+  .hero-text > * {
+    animation: rise .7s cubic-bezier(.2, .7, .2, 1) backwards;
+  }
+
+  .hero-text > :nth-child(2) { animation-delay: .12s; }
+  .hero-text > :nth-child(3) { animation-delay: .24s; }
+  .hero-text > :nth-child(4) { animation-delay: .36s; }
+
+  .hero-photo img {
+    animation: photo-zoom 16s ease-in-out infinite alternate;
+  }
+
+  .hero::after {
+    animation: edge-slide 5s linear infinite;
+  }
+
+  .flakes i {
+    animation: flake-fall 9s linear infinite;
+  }
+
+  .open-status:not(.closed)::before {
+    animation: pulse 1.8s ease-out infinite;
+  }
+
+  /* Muncul saat digulir. Kelas .reveal dan .shown dipasang oleh script.js */
+  .reveal {
+    opacity: 0;
+    translate: 0 36px;
+    transition: opacity .6s, translate .7s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: var(--delay, 0s);
+  }
+
+  .reveal.shown {
+    opacity: 1;
+    translate: none;
+  }
+
+  .steps li.shown .icon {
+    animation: hop .7s ease-out calc(var(--delay, 0s) + .3s);
+  }
+
+  .stepper span {
+    animation: bump .25s;
+  }
+
+  .product-grid.searching .card {
+    animation: rise .35s ease-out;
+  }
+
+  .cart[open]::backdrop {
+    animation: fade-in .28s;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(28px); }
+  }
+
+  @keyframes photo-zoom {
+    to { transform: scale(1.1); }
+  }
+
+  @keyframes edge-slide {
+    to { transform: translateX(36px); }
+  }
+
+  @keyframes flake-fall {
+    0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+    8%, 85% { opacity: .85; }
+    100% { opacity: 0; transform: translate(60px, 780px) rotate(420deg); }
+  }
+
+  @keyframes pulse {
+    from { box-shadow: 0 0 0 0 rgb(143 220 138 / .7); }
+    to { box-shadow: 0 0 0 10px rgb(143 220 138 / 0); }
+  }
+
+  @keyframes hop {
+    35% { transform: translateY(-12px) rotate(-8deg); }
+    65% { transform: translateY(0) rotate(5deg); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
+
+  .cart[open] {
+    animation: slide-in .28s ease-out;
+  }
+
+  .cart-count.bump {
+    animation: bump .3s;
+  }
+
+  @keyframes slide-in {
+    from { transform: translateX(100%); }
+  }
+
+  @keyframes bump {
+    50% { transform: scale(1.4); }
+  }
+}
