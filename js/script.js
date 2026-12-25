@@ -4,7 +4,18 @@ const WHATSAPP_NUMBER = '6282291587485';
 // Jam buka toko (WIB)
 const OPEN_HOUR = 6;
 const CLOSE_HOUR = 21;
+// Jumlah terbanyak untuk satu jenis kue
+const MAX_QTY = 9999;
+// Minimal total untuk pesanan acara. Jika diubah, ganti juga teksnya di index.html
+const MIN_EVENT_ORDER = 50000;
+// Pilihan "Cara terima" seperti yang tertulis di pesan WhatsApp
+const METHODS = {
+  antar: 'Diantar (Desa Seresam)',
+  'ambil-seresam': 'Ambil sendiri di Desa Seresam',
+  'ambil-warung': 'Ambil di Warung Buk Ndut (DK 1)',
+};
 const CART_KEY = 'binur-cart';
+const ORDER_KEY = 'binur-order';
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => document.querySelectorAll(selector);
@@ -74,10 +85,14 @@ showOpenStatus();
 setInterval(showOpenStatus, 60000);
 
 $$('.wa-chat').forEach((link) => {
-  link.href = whatsappLink('Halo BiNur Bakery, saya mau bertanya.');
+  link.href = whatsappLink('Halo Kue BiNur, saya mau bertanya.');
   link.target = '_blank';
   link.rel = 'noopener';
 });
+
+$('.wa-event').href = whatsappLink('Halo Kue BiNur, saya mau pesan kue untuk acara.\nTanggal acara: \nJumlah tamu: \nKue yang dimau: ');
+$('.wa-event').target = '_blank';
+$('.wa-event').rel = 'noopener';
 
 $('#year').textContent = new Date().getFullYear();
 
@@ -85,7 +100,7 @@ $('#year').textContent = new Date().getFullYear();
 const stepper = (name, qty) => `
   <div class="stepper">
     <button type="button" data-amount="-1" aria-label="Kurangi ${name}">${icon('minus')}</button>
-    <span>${qty}</span>
+    <input type="number" class="qty" min="1" max="${MAX_QTY}" inputmode="numeric" value="${qty}" aria-label="Jumlah ${name}">
     <button type="button" data-amount="1" aria-label="Tambah ${name}">${icon('plus')}</button>
   </div>`;
 
@@ -93,13 +108,12 @@ const stepper = (name, qty) => `
 const products = {};
 $$('.card').forEach((card) => {
   const { id, name, price } = card.dataset;
-  products[id] = { name, price: Number(price) || null, image: card.querySelector('img').src, card };
+  products[id] = { name, price: Number(price) || null, image: card.querySelector('img')?.src, card };
 });
 
 const cartDialog = $('.cart');
 const cartItems = $('.cart-items');
 const cartCount = $('.cart-count');
-const orderNote = $('#order-note');
 
 // Isi keranjang: { idProduk: jumlah }
 const cart = loadCart();
@@ -109,7 +123,7 @@ function loadCart() {
   try {
     const saved = JSON.parse(localStorage.getItem(CART_KEY)) || {};
     Object.keys(products).forEach((id) => {
-      if (Number.isInteger(saved[id]) && saved[id] > 0) result[id] = saved[id];
+      if (Number.isInteger(saved[id]) && saved[id] > 0) result[id] = Math.min(saved[id], MAX_QTY);
     });
   } catch (err) {
     // Penyimpanan browser tidak tersedia: mulai dari keranjang kosong
@@ -118,7 +132,7 @@ function loadCart() {
 }
 
 function changeQty(id, amount) {
-  cart[id] = (cart[id] || 0) + amount;
+  cart[id] = Math.min((cart[id] || 0) + amount, MAX_QTY);
   if (cart[id] <= 0) delete cart[id];
   try {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
@@ -126,6 +140,7 @@ function changeQty(id, amount) {
     // Keranjang tetap jalan, hanya tidak tersimpan
   }
   renderCart();
+  showFieldError('event');
 
   cartCount.classList.remove('bump');
   void cartCount.offsetWidth; // ulangi animasi dari awal
@@ -138,26 +153,45 @@ function changeQty(id, amount) {
 function renderCart() {
   const ids = Object.keys(cart);
 
+  // Hanya bagian yang berubah yang dibuat ulang. Kalau semua tombol diganti saat jumlah
+  // selesai diketik, klik pada tombol berikutnya ikut hilang.
   // Tombol di kartu produk: "Tambah", atau pengatur jumlah jika sudah di keranjang
   Object.entries(products).forEach(([id, { name, card }]) => {
-    card.querySelector('.card-action').innerHTML = cart[id]
-      ? stepper(name, cart[id])
-      : `<button type="button" class="add-to-cart" data-amount="1" aria-label="Tambah ${name} ke keranjang">${icon('plus')}Tambah</button>`;
+    const action = card.querySelector('.card-action');
+    const qty = action.querySelector('.qty');
+    if (qty && cart[id]) {
+      qty.value = cart[id];
+    } else if (cart[id]) {
+      action.innerHTML = stepper(name, cart[id]);
+    } else if (qty || !action.firstElementChild) {
+      action.innerHTML = `<button type="button" class="add-to-cart" data-amount="1" aria-label="Tambah ${name} ke keranjang">${icon('plus')}Tambah</button>`;
+    }
   });
 
-  cartItems.innerHTML = ids.map((id) => {
-    const { name, price, image } = products[id];
-    return `
+  const priceText = (id) => (products[id].price ? rupiah(products[id].price * cart[id]) : 'Tanya harga');
+  const rows = [...cartItems.children];
+  if (rows.map((row) => row.dataset.id).join() === ids.join()) {
+    rows.forEach((row) => {
+      const { id } = row.dataset;
+      row.querySelector('.qty').value = cart[id];
+      row.querySelector('.price').textContent = priceText(id);
+      row.querySelector('.remove-item').dataset.amount = -cart[id];
+    });
+  } else {
+    cartItems.innerHTML = ids.map((id) => {
+      const { name, image } = products[id];
+      return `
       <li class="cart-item" data-id="${id}">
-        <img src="${image}" alt="">
+        ${image ? `<img src="${image}" alt="">` : ''}
         <div>
           <h3>${name}</h3>
-          <p class="price">${price ? rupiah(price * cart[id]) : 'Tanya harga'}</p>
+          <p class="price">${priceText(id)}</p>
           ${stepper(name, cart[id])}
         </div>
         <button type="button" class="icon-btn remove-item" data-amount="${-cart[id]}" aria-label="Hapus ${name}">${icon('trash')}</button>
       </li>`;
-  }).join('');
+    }).join('');
+  }
 
   const count = ids.reduce((sum, id) => sum + cart[id], 0);
   const total = ids.reduce((sum, id) => sum + (products[id].price || 0) * cart[id], 0);
@@ -174,17 +208,30 @@ function renderCart() {
   $('.cart-footer').hidden = count === 0;
   $('.cart-note').hidden = !(hasUnpriced && total);
   $('.cart-total strong').textContent = totalText;
-  updateCheckoutLink(ids, total, hasUnpriced);
+  updateCheckoutLink();
 }
 
-function updateCheckoutLink(ids, total, hasUnpriced) {
+function updateCheckoutLink() {
+  const ids = Object.keys(cart);
+  const total = ids.reduce((sum, id) => sum + (products[id].price || 0) * cart[id], 0);
+  const hasUnpriced = ids.some((id) => !products[id].price);
   const lines = ids.map((id) => {
     const { name, price } = products[id];
     return `- ${name} x${cart[id]}: ${price ? rupiah(price * cart[id]) : 'mohon info harga'}`;
   });
-  const message = ['Halo BiNur Bakery, saya mau pesan:', ...lines];
+  const message = ['Halo Kue BiNur, saya mau pesan:', ...lines];
   if (total) message.push(`Total${hasUnpriced ? ' sementara' : ''}: ${rupiah(total)}`);
-  if (orderNote.value.trim()) message.push('', `Catatan: ${orderNote.value.trim()}`);
+
+  const order = orderDetails();
+  const delivery = order.method === 'antar';
+  message.push('');
+  if (order.name) message.push(`Nama: ${order.name}`);
+  message.push(`Cara terima: ${METHODS[order.method]}`);
+  if (delivery && order.address) message.push(`Alamat: ${order.address}`);
+  if (order.date) message.push(`Tanggal: ${longDate(order.date)}`);
+  if (order.time) message.push(`Jam: ${order.time} WIB`);
+  if (order.event) message.push('Untuk acara: ya');
+  if (order.note) message.push(`Catatan: ${order.note}`);
   $('.checkout-btn').href = whatsappLink(message.join('\n'));
 }
 
@@ -206,10 +253,24 @@ document.addEventListener('click', (e) => {
   next.focus({ preventScroll: true });
 });
 
+// Jumlah juga bisa diketik langsung, supaya pesanan banyak tidak perlu menekan tombol berkali-kali
+document.addEventListener('change', (e) => {
+  if (!e.target.matches('.qty')) return;
+  const { id } = e.target.closest('[data-id]').dataset;
+  const qty = Math.floor(Number(e.target.value));
+  // Isian kosong atau tidak sah kembali ke jumlah sebelumnya
+  if (qty > 0) changeQty(id, qty - cart[id]);
+  else e.target.value = cart[id];
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.matches('.qty')) e.target.blur();
+});
+
 // Foto produk terbang ke ikon keranjang
 function flyToCart(id) {
-  if (reducedMotion.matches) return;
   const photo = products[id].card.querySelector('img');
+  if (reducedMotion.matches || !photo) return;
   const from = photo.getBoundingClientRect();
   const to = $('header .open-cart').getBoundingClientRect();
   const size = 110;
@@ -231,10 +292,124 @@ function flyToCart(id) {
   ], { duration: 650, easing: 'ease-in-out' }).onfinish = () => copy.remove();
 }
 
-orderNote.addEventListener('input', renderCart);
+// DETAIL PESANAN
+const orderForm = $('.order-form');
+const orderFields = orderForm.elements;
+
+function orderDetails() {
+  return Object.fromEntries([...new FormData(orderForm)].map(([name, value]) => [name, value.trim()]));
+}
+
+// Tanggal dan jam sekarang di toko (WIB), misalnya { date: '2026-12-25', time: '14.05' }
+function storeNow() {
+  const options = { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Jakarta' };
+  const [date, time] = new Intl.DateTimeFormat('sv-SE', options).format(new Date()).split(' ');
+  return { date, time: time.replace(':', '.') };
+}
+
+// '2026-12-26' menjadi 'Sabtu, 26 Desember 2026'
+function longDate(date) {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString('id-ID', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+  });
+}
+
+// Pilihan jam setiap 30 menit selama toko buka
+const orderTimes = [];
+for (let hour = OPEN_HOUR; hour < CLOSE_HOUR; hour += 1) {
+  const hh = String(hour).padStart(2, '0');
+  orderTimes.push(`${hh}.00`, `${hh}.30`);
+}
+orderFields.time.innerHTML = '<option value="">Pilih jam</option>'
+  + orderTimes.map((time) => `<option>${time}</option>`).join('');
+
+// Sesuaikan formulir: alamat hanya untuk pesanan diantar, jam yang sudah lewat tidak bisa dipilih
+function refreshOrderForm() {
+  const now = storeNow();
+  orderFields.date.min = now.date;
+  [...orderFields.time.options].forEach((option) => {
+    option.disabled = option.value !== '' && orderFields.date.value === now.date && option.value <= now.time;
+  });
+  if (orderFields.time.selectedOptions[0]?.disabled) orderFields.time.value = '';
+  $('#order-address-field').hidden = orderFields.method.value !== 'antar';
+}
+
+function orderErrors() {
+  const { name, method, address, date, time, event } = orderDetails();
+  const now = storeNow();
+  const errors = {};
+  if (!name) errors.name = 'Isi nama pemesan.';
+  if (method === 'antar' && !address) errors.address = 'Isi alamat pengantaran.';
+  if (!date) errors.date = 'Pilih tanggal.';
+  else if (date < now.date) errors.date = 'Tanggal ini sudah lewat.';
+  else if (date === now.date && orderTimes[orderTimes.length - 1] <= now.time) errors.date = 'Hari ini sudah tidak bisa, pilih besok.';
+  if (!time) errors.time = 'Pilih jam.';
+  // Kue yang harganya masih ditanyakan tidak bisa dihitung, jadi minimalnya tidak diperiksa
+  const ids = Object.keys(cart);
+  const total = ids.reduce((sum, id) => sum + (products[id].price || 0) * cart[id], 0);
+  if (event && ids.every((id) => products[id].price) && total < MIN_EVENT_ORDER) {
+    errors.event = `Minimal pesanan acara ${rupiah(MIN_EVENT_ORDER)}. Tambah ${rupiah(MIN_EVENT_ORDER - total)} lagi.`;
+  }
+  return errors;
+}
+
+function showFieldError(name, text = '') {
+  const error = $(`#order-${name}-error`);
+  if (!error) return;
+  error.textContent = text;
+  error.hidden = !text;
+  orderFields[name].setAttribute('aria-invalid', Boolean(text));
+}
+
+// Detail disimpan selama tab terbuka, jadi tidak hilang saat halaman dimuat ulang
+function loadOrder() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(ORDER_KEY)) || {};
+    Object.entries(saved).forEach(([name, value]) => {
+      if (orderFields[name]?.type === 'checkbox') orderFields[name].checked = true;
+      else if (orderFields[name]) orderFields[name].value = value;
+    });
+  } catch (err) {
+    // Penyimpanan browser tidak tersedia: mulai dari formulir kosong
+  }
+}
+
+orderForm.addEventListener('input', (e) => {
+  refreshOrderForm();
+  showFieldError(e.target.name);
+  try {
+    sessionStorage.setItem(ORDER_KEY, JSON.stringify(orderDetails()));
+  } catch (err) {
+    // Formulir tetap jalan, hanya tidak tersimpan
+  }
+  updateCheckoutLink();
+});
+
+// Enter di kolom isian tidak memuat ulang halaman
+orderForm.addEventListener('submit', (e) => e.preventDefault());
+
+// WhatsApp baru dibuka jika detail pesanan sudah lengkap
+$('.checkout-btn').addEventListener('click', (e) => {
+  refreshOrderForm();
+  updateCheckoutLink();
+  const errors = orderErrors();
+  ['name', 'address', 'date', 'time', 'event'].forEach((name) => showFieldError(name, errors[name]));
+  const firstError = orderForm.querySelector('[aria-invalid="true"]');
+  if (!firstError) return;
+  e.preventDefault();
+  firstError.focus({ preventScroll: true });
+  firstError.closest('.field').scrollIntoView({ block: 'center' });
+});
+
+loadOrder();
+refreshOrderForm();
 
 $$('.open-cart').forEach((button) => {
-  button.onclick = () => cartDialog.showModal();
+  button.onclick = () => {
+    refreshOrderForm();
+    updateCheckoutLink();
+    cartDialog.showModal();
+  };
 });
 
 $$('.close-cart').forEach((button) => {
@@ -264,13 +439,16 @@ function searchProducts() {
     if (match) found += 1;
   });
 
-  $('.product-grid').classList.toggle('searching', query !== '');
+  $$('.menu-group').forEach((group) => {
+    group.hidden = !group.querySelector('.card:not([hidden])');
+  });
+  $('.event-box').hidden = query !== '';
   searchStatus.hidden = query === '';
   searchStatus.querySelector('span').textContent = found
-    ? `${found} produk cocok dengan "${query}".`
-    : `Tidak ada produk yang cocok dengan "${query}".`;
+    ? `${found} pilihan cocok dengan "${query}".`
+    : `Tidak ada kue yang cocok dengan "${query}".`;
   $('#search-ask').hidden = found > 0;
-  $('#search-ask').href = whatsappLink(`Halo BiNur Bakery, apakah ada ${query}?`);
+  $('#search-ask').href = whatsappLink(`Halo Kue BiNur, apakah ada ${query}?`);
 }
 
 searchBox.addEventListener('input', searchProducts);
@@ -298,7 +476,7 @@ $('.contact-form').addEventListener('submit', (e) => {
   const data = new FormData(e.target);
   const field = (name) => data.get(name).trim();
 
-  const lines = [`Halo BiNur Bakery, saya ${field('name')}.`, '', field('message')];
+  const lines = [`Halo Kue BiNur, saya ${field('name')}.`, '', field('message')];
   if (field('phone') || field('email')) lines.push('');
   if (field('phone')) lines.push(`Telepon: ${field('phone')}`);
   if (field('email')) lines.push(`Email: ${field('email')}`);
@@ -336,7 +514,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 
   const groups = [
     '.products-head > *',
-    '.card',
+    '.menu-group, .event-box',
     '.steps h2, .steps li',
     '.about-text > *',
     '.contact-info h2, .contact-info li',

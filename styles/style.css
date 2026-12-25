@@ -53,7 +53,7 @@ a {
   color: inherit;
 }
 
-button, input, textarea {
+button, input, select, textarea {
   font: inherit;
   color: inherit;
 }
@@ -176,18 +176,20 @@ section,
   top: 12px;
 }
 
-.field label {
+.field > label,
+.field legend {
   display: block;
   margin-bottom: 6px;
   font-weight: 600;
 }
 
-.field label span {
+.field > label span {
   color: var(--muted);
   font-weight: 400;
 }
 
 input,
+select,
 textarea {
   width: 100%;
   min-height: 50px;
@@ -199,6 +201,7 @@ textarea {
 }
 
 input:focus,
+select:focus,
 textarea:focus {
   border-color: var(--pandan);
   outline: 3px solid rgb(238 147 51 / .5);
@@ -440,54 +443,64 @@ textarea:focus {
 
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 40px 24px;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px clamp(32px, 6vw, 88px);
+  align-items: start;
+}
+
+.menu-side {
+  display: grid;
+  gap: 48px;
+}
+
+.menu-group > h3,
+.event-box h3 {
+  color: var(--pandan);
+  font: 1.55rem/1.2 var(--font-title);
+}
+
+.menu-group > h3 {
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--pandan);
 }
 
 .card {
-  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--pandan-line);
 }
 
-.card-wide {
-  grid-column: span 3;
+.card > div:first-of-type {
+  flex: 1;
 }
 
 .card > img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
+  flex: none;
+  width: 84px;
+  height: 84px;
   object-fit: cover;
-  border-radius: 22px;
+  border-radius: 16px;
 }
 
-.card-wide > img {
-  aspect-ratio: 16 / 10;
-}
-
-/* Saat mencari, semua kartu berukuran sama */
-.product-grid.searching .card {
-  grid-column: span 2;
-}
-
-.product-grid.searching .card > img {
-  aspect-ratio: 4 / 3;
-}
-
-.card-body {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 16px;
-}
-
-.card h3 {
-  font: 1.45rem/1.2 var(--font-title);
-  color: var(--pandan);
+.card h4 {
+  font-size: 1.125rem;
+  line-height: 1.35;
 }
 
 .card-note {
   color: var(--muted);
+}
+
+.event-box {
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 28px;
+  background: var(--pandan-soft);
+}
+
+.event-box p {
+  margin: 10px 0 22px;
 }
 
 .price {
@@ -537,11 +550,23 @@ textarea:focus {
   background: var(--pandan-line);
 }
 
-.stepper span {
-  min-width: 28px;
+.stepper .qty {
+  width: 52px;
+  min-height: 38px;
+  padding: 4px;
+  border-color: transparent;
+  border-radius: 10px;
   font-weight: 700;
   text-align: center;
   font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.qty::-webkit-inner-spin-button,
+.qty::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 /* Salinan foto yang terbang ke keranjang */
@@ -587,26 +612,18 @@ textarea:focus {
 }
 
 /* TENTANG KAMI */
-.about {
-  display: grid;
-  align-items: center;
-  min-height: 560px;
-  background: #e9e5e0 url(../assets/image/bg-home.jpg) right center / cover no-repeat;
-}
-
-.about .wrap {
-  width: 100%;
-}
-
 .about-text {
-  width: 50%;
-  max-width: 560px;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 18px clamp(40px, 7vw, 104px);
+}
+
+.about-text h2 {
+  grid-row: span 2;
 }
 
 .about-text p {
-  margin-top: 18px;
-  font-size: 1.0625rem;
-  font-weight: 500;
+  font-size: 1.125rem;
 }
 
 /* KONTAK */
@@ -813,6 +830,11 @@ textarea:focus {
   border-bottom: 1px solid var(--pandan-line);
 }
 
+/* Kue tanpa foto: teks memakai seluruh lebar */
+.cart-item:not(:has(img)) {
+  grid-template-columns: 1fr auto;
+}
+
 .cart-item img {
   width: 84px;
   height: 84px;
@@ -843,8 +865,99 @@ textarea:focus {
   color: var(--ink);
 }
 
-.cart-order-note {
-  margin-top: 22px;
+.order-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.order-form > h3 {
+  color: var(--pandan);
+  font: 1.35rem/1.2 var(--font-title);
+}
+
+.order-form fieldset {
+  border: 0;
+}
+
+.order-when {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 12px;
+}
+
+.order-form input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 50px;
+}
+
+.choice {
+  display: grid;
+  gap: 8px;
+}
+
+.choice label,
+.field > .check {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  border: 1.5px solid #8ba08f;
+  border-radius: 14px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.choice input,
+.check input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  accent-color: var(--pandan);
+}
+
+.choice span,
+.field > .check span {
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.choice small,
+.check small {
+  display: block;
+  color: var(--muted);
+  font-size: .9375rem;
+  font-weight: 400;
+}
+
+.choice label:has(:checked),
+.field > .check:has(:checked) {
+  border-color: var(--pandan);
+  background: var(--pandan-soft);
+}
+
+.field > .check:has([aria-invalid="true"]) {
+  border-color: #b3261e;
+}
+
+.order-form [aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+.field-error {
+  margin-top: 6px;
+  color: #b3261e;
+  font-size: .9375rem;
+  font-weight: 600;
+}
+
+.field-hint {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: .9375rem;
 }
 
 .cart-footer {
@@ -902,6 +1015,7 @@ textarea:focus {
   }
 
   .steps .wrap,
+  .about-text,
   .contact .wrap {
     grid-template-columns: 1fr;
   }
@@ -914,19 +1028,8 @@ textarea:focus {
     grid-column: 1 / -1;
   }
 
-  .card,
-  .card-wide,
-  .product-grid.searching .card {
-    grid-column: span 3;
-  }
-
-  /* Lima kartu dalam dua kolom: kartu pertama selebar halaman */
-  .product-grid:not(.searching) .card:first-child {
-    grid-column: 1 / -1;
-  }
-
-  .card-wide:not(:first-child) > img {
-    aspect-ratio: 4 / 3;
+  .product-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -954,33 +1057,8 @@ textarea:focus {
     flex-basis: 100%;
   }
 
-  .product-grid {
-    gap: 28px 16px;
-  }
-
-  .card:not(:first-child) .card-body,
-  .searching .card .card-body {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .card:not(:first-child) .card-action,
-  .card:not(:first-child) .add-to-cart,
-  .card:not(:first-child) .stepper,
-  .searching .card .card-action,
-  .searching .card .add-to-cart,
-  .searching .card .stepper {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .card:not(:first-child) .stepper,
-  .searching .card .stepper {
-    justify-content: space-between;
-  }
-
-  .card > img {
-    border-radius: 18px;
+  .card {
+    gap: 12px;
   }
 
   .steps ol {
@@ -1000,26 +1078,6 @@ textarea:focus {
 
   .steps h3 {
     margin-top: 0;
-  }
-
-  /* Teks di atas, foto roti di bawah */
-  .about {
-    display: block;
-    min-height: 0;
-    padding-bottom: 0;
-    background: #f1efec;
-  }
-
-  .about::after {
-    content: '';
-    display: block;
-    height: 300px;
-    margin: 36px calc(-1 * var(--gutter)) 0;
-    background: url(../assets/image/bg-home.jpg) right bottom / cover no-repeat;
-  }
-
-  .about-text {
-    width: auto;
   }
 
   .field-row {
@@ -1062,15 +1120,6 @@ textarea:focus {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
-  }
-
-  .card > img {
-    transition: scale .35s, rotate .35s;
-  }
-
-  .card:hover > img {
-    scale: 1.03;
-    rotate: -1deg;
   }
 
   .btn,
@@ -1128,14 +1177,6 @@ textarea:focus {
 
   .steps li.shown .icon {
     animation: hop .7s ease-out calc(var(--delay, 0s) + .3s);
-  }
-
-  .stepper span {
-    animation: bump .25s;
-  }
-
-  .product-grid.searching .card {
-    animation: rise .35s ease-out;
   }
 
   .cart[open]::backdrop {

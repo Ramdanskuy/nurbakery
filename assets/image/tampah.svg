@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice"><rect width="800" height="800" fill="#e3f0dc"/>
+<defs>
+<pattern id="w" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="28" height="28" fill="#d8a860"/><rect width="14" height="14" fill="#c8944a"/><rect x="14" y="14" width="14" height="14" fill="#c8944a"/></pattern>
+<g id="donat"><circle r="46" fill="#c9843c"/><circle r="42" fill="#dd9f58"/><circle r="28" fill="none" stroke="#fff" stroke-width="20" stroke-dasharray="5 3 9 2" opacity=".8"/><circle r="14" fill="#1f6540"/><circle r="15" fill="none" stroke="#b87430" stroke-width="3"/></g>
+<g id="dadar"><rect x="-58" y="-21" width="116" height="42" rx="17" fill="#79bb5c"/><path d="M-42-7H44M-46 6H36" stroke="#a5d888" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/><ellipse cx="53" rx="9" ry="17" fill="#5b9a43"/><ellipse cx="54" rx="6" ry="12" fill="#7a3f16"/></g>
+<g id="lapis"><rect x="-34" y="-34" width="68" height="68" rx="7" fill="#fff4ea"/><path d="M-34-20H34M-34 4H34M-34 28H34" stroke="#ec7f93" stroke-width="11"/></g>
+<g id="wajik"><path d="M0-42L32 0 0 42-32 0z" fill="#8a4a1d" stroke="#8a4a1d" stroke-width="8" stroke-linejoin="round"/><path d="M-6-24l5 5M8-10l5 5M-14-4l6-3M2 6l5 5M-8 18l6-3M14 4l-5 5" stroke="#c98448" stroke-width="5" stroke-linecap="round"/></g>
+<g id="risol"><rect x="-54" y="-22" width="108" height="44" rx="19" fill="#dd8a26"/><path d="M-38-9H42M-42 1H40M-34 11H36" stroke="#f6bd62" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11 3 9"/></g>
+<g id="koci"><path d="M0-40L42 32H-42z" fill="#8cc56a" stroke="#8cc56a" stroke-width="8" stroke-linejoin="round"/><path d="M0-40L0 10 42 32M0 10L-42 32" fill="none" stroke="#5e9c45" stroke-width="4" stroke-linejoin="round"/></g>
+<g id="onde"><circle r="33" fill="#c98a3a"/><circle r="30" fill="#dda352"/><path d="M-18-8l4 3M-6-20l3 4M8-16l4-2M18-4l2 4M-20 8l4-2M-8 2l4 2M6 2l3-3M-4 18l4-2M12 14l3 3" stroke="#fff3d6" stroke-width="5" stroke-linecap="round"/></g>
+</defs>
+<g fill="#2f7d4f"><path d="M400 400Q140 330-60 60 200 60 400 400z"/><path d="M400 400Q660 480 870 740 600 760 400 400z"/></g><path d="M400 400L-40 80M400 400L850 725" stroke="#5ba574" stroke-width="6"/>
+<circle cx="400" cy="412" r="345" fill="#123f2e" opacity=".18"/><circle cx="400" cy="400" r="345" fill="#a8702c"/><circle cx="400" cy="400" r="326" fill="#e0b26c"/><circle cx="400" cy="400" r="308" fill="url(#w)"/>
+<circle cx="400" cy="400" r="284" fill="#1f6540"/><path d="M116 400H684M190 210Q300 320 340 400M190 590Q300 480 340 400M400 118Q470 300 500 400M400 682Q470 500 500 400" stroke="#2f7d4f" stroke-width="5" fill="none"/>
+<use href="#donat" transform="translate(348 232) rotate(0)"/>
+<use href="#donat" transform="translate(452 232) rotate(60)"/>
+<use href="#donat" transform="translate(400 166) rotate(120)"/>
+<use href="#dadar" transform="translate(554 257) rotate(12)"/>
+<use href="#dadar" transform="translate(564 309) rotate(12)"/>
+<use href="#dadar" transform="translate(552 359) rotate(12)"/>
+<use href="#lapis" transform="translate(520 457) rotate(8)"/>
+<use href="#lapis" transform="translate(598 463) rotate(-6)"/>
+<use href="#lapis" transform="translate(524 535) rotate(-5)"/>
+<use href="#lapis" transform="translate(596 537) rotate(9)"/>
+<use href="#risol" transform="translate(392 534) rotate(-10)"/>
+<use href="#risol" transform="translate(404 586) rotate(-10)"/>
+<use href="#risol" transform="translate(398 638) rotate(-10)"/>
+<use href="#wajik" transform="translate(202 457) rotate(0)"/>
+<use href="#wajik" transform="translate(278 453) rotate(6)"/>
+<use href="#wajik" transform="translate(206 547) rotate(-6)"/>
+<use href="#wajik" transform="translate(280 543) rotate(0)"/>
+<use href="#koci" transform="translate(196 343) rotate(-16)"/>
+<use href="#koci" transform="translate(292 339) rotate(14)"/>
+<use href="#koci" transform="translate(222 259) rotate(30)"/>
+<use href="#onde" x="366" y="380"/>
+<use href="#onde" x="434" y="380"/>
+<use href="#onde" x="400" y="438"/>
+</svg>

@@ -1,16 +1,16 @@
-# BiNur Bakery
+# Kue BiNur
 
-Website toko roti dan kue tradisional khas Indonesia. Pengunjung memilih produk, mengisi keranjang, lalu mengirim pesanan lewat WhatsApp.
+Website usaha kue tradisional rumahan di Belilas. Pengunjung memilih kue, mengisi keranjang, lalu mengirim pesanan lewat WhatsApp.
 
 **[Buka situs](https://ramdanskuy.github.io/nurbakery/)**
 
-![Halaman beranda BiNur Bakery](docs/cover.webp)
+![Halaman beranda Kue BiNur](docs/cover.webp)
 
 ## Fitur
 
 - **Keranjang belanja** yang tersimpan di browser, jadi isinya tidak hilang saat halaman dimuat ulang.
-- **Pesan lewat WhatsApp:** daftar produk, total, dan catatan sudah tersusun di dalam pesan.
-- **Pencarian produk** dengan kata kunci, misalnya "klepon" untuk menemukan jajanan pasar.
+- **Pesan lewat WhatsApp:** daftar produk, total, nama, tanggal, jam, dan cara terima (ambil sendiri atau diantar) sudah tersusun di dalam pesan.
+- **Pencarian produk** dengan kata kunci, misalnya "ketan" untuk menemukan jajanan pasar.
 - **Status buka atau tutup** yang mengikuti jam toko dalam WIB.
 - **Aksesibilitas:** perubahan keranjang dibacakan oleh pembaca layar, dan animasi dimatikan jika pengunjung memilih "kurangi gerakan" di perangkatnya.
 

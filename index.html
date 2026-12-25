@@ -3,9 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BiNur Bakery & Cakes</title>
-  <meta name="description" content="Toko roti dan kue tradisional khas Indonesia di Belilas. Pilih donat, roti, kue, jajanan pasar, atau cookies, lalu pesan lewat WhatsApp. Buka setiap hari 06.00-21.00.">
+  <title>Kue BiNur | Kue tradisional rumahan di Belilas</title>
+  <meta name="description" content="Kue tradisional rumahan untuk yasinan, arisan, dan acara keluarga di Belilas. Ada koci, dadar gulung, wajik, kue lapis, risol, dan donat. Pesan lewat WhatsApp.">
   <meta name="theme-color" content="#123f2e">
+  <link rel="canonical" href="https://ramdanskuy.github.io/nurbakery/">
+
+  <!-- Pratinjau saat tautan dibagikan (WhatsApp, Facebook, dan lainnya).
+       Alamat harus lengkap. Jika alamat situs berubah, ganti juga di sini, di canonical, dan di info toko. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Kue BiNur">
+  <meta property="og:title" content="Kue BiNur">
+  <meta property="og:description" content="Kue tradisional rumahan untuk yasinan, arisan, dan acara keluarga di Belilas. Pesan lewat WhatsApp.">
+  <meta property="og:url" content="https://ramdanskuy.github.io/nurbakery/">
+  <meta property="og:image" content="https://ramdanskuy.github.io/nurbakery/assets/image/pratinjau-tautan.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kue BiNur, dengan gambar tampah berisi kue tradisional">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Info toko untuk Google. Samakan dengan bagian kontak dan jam buka di halaman ini. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FoodEstablishment",
+    "name": "Kue BiNur",
+    "description": "Kue tradisional rumahan untuk yasinan, arisan, dan acara keluarga di Belilas.",
+    "url": "https://ramdanskuy.github.io/nurbakery/",
+    "image": "https://ramdanskuy.github.io/nurbakery/assets/image/pratinjau-tautan.jpg",
+    "telephone": "+6282291587485",
+    "email": "binurbakery@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Jl. Lintas Timur Belilas",
+      "addressLocality": "Belilas",
+      "addressRegion": "Riau",
+      "addressCountry": "ID"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "06:00",
+      "closes": "21:00"
+    }
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/image/favicon.svg">
 
   <!-- Fonts -->
@@ -39,7 +82,7 @@
   <!-- HEADER -->
   <header class="site-header">
     <div class="wrap">
-      <a href="#home" class="logo">BiNur <span>Bakery</span></a>
+      <a href="#home" class="logo">Kue <span>BiNur</span></a>
 
       <nav id="site-nav" class="site-nav" aria-label="Navigasi utama">
         <a href="#home">Beranda</a>
@@ -49,7 +92,7 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" id="search-btn" class="icon-btn" aria-label="Cari produk"><svg class="icon"><use href="#i-search"/></svg></button>
+        <button type="button" id="search-btn" class="icon-btn" aria-label="Cari kue"><svg class="icon"><use href="#i-search"/></svg></button>
         <button type="button" class="icon-btn open-cart" aria-label="Buka keranjang">
           <svg class="icon"><use href="#i-bag"/></svg>
           <span class="cart-count" hidden>0</span>
@@ -63,8 +106,8 @@
     <!-- BERANDA -->
     <section id="home" class="hero">
       <div class="hero-text">
-        <h1>Lengkapi menu acaramu dengan BiNur Bakery</h1>
-        <p>Roti dan kue tradisional khas Indonesia, dengan jaminan kualitas produk dan layanan.</p>
+        <h1>Kue tradisional rumahan untuk yasinan, arisan, dan acara keluarga</h1>
+        <p>Ada koci, dadar gulung, wajik, kue lapis, risol, sampai donat tabur gula. Pesan lewat WhatsApp untuk acaramu.</p>
         <div class="actions">
           <a href="#products" class="btn btn-primary">Lihat menu</a>
           <a href="#contact" class="btn btn-ghost wa-chat"><svg class="icon"><use href="#i-chat"/></svg>Tanya lewat WhatsApp</a>
@@ -72,25 +115,26 @@
         <p class="hours"><strong class="open-status" hidden></strong><span>Setiap hari, 06.00-21.00 WIB</span></p>
       </div>
       <div class="hero-photo">
-        <img src="assets/image/traditional-snack-product.jpg" alt="Klepon hijau bertabur kelapa parut di atas talenan kayu">
+        <img src="assets/image/tampah.svg" alt="Ilustrasi tampah berisi koci, dadar gulung, wajik, kue lapis, onde-onde, risol, dan donat tabur gula">
       </div>
       <!-- Parutan kelapa yang jatuh, diisi oleh script.js -->
       <div class="flakes" aria-hidden="true"></div>
     </section>
 
-    <!-- PRODUK
+    <!-- MENU
          Ubah harga: ganti data-price (angka) DAN teks di class "price".
          data-price kosong = harga perlu ditanyakan.
-         data-keywords = kata yang bisa ditemukan lewat pencarian (huruf kecil). -->
+         data-keywords = kata yang bisa ditemukan lewat pencarian (huruf kecil).
+         Tambah foto: taruh <img src="..." alt="..."> sebagai baris pertama di dalam <article>. -->
     <section id="products" class="products">
       <div class="wrap">
         <div class="products-head">
           <h2>Mau pesan apa hari ini?</h2>
           <div class="search">
-            <label for="search-box">Cari produk</label>
+            <label for="search-box">Cari kue</label>
             <div class="search-field">
               <svg class="icon"><use href="#i-search"/></svg>
-              <input type="search" id="search-box" placeholder="Contoh: klepon" autocomplete="off">
+              <input type="search" id="search-box" placeholder="Contoh: risol" autocomplete="off">
             </div>
           </div>
         </div>
@@ -102,61 +146,93 @@
         </div>
 
         <div class="product-grid">
-          <article class="card card-wide" data-id="traditional-snack" data-keywords="snack jajanan pasar kue tradisional lemper koci onde-onde klepon" data-name="Snack" data-price="">
-            <img src="assets/image/produk/traditional-snack-product.jpg" alt="Klepon bertabur kelapa parut" width="600" height="600">
-            <div class="card-body">
+          <div class="menu-group">
+            <h3>Kue tradisional</h3>
+            <article class="card" data-id="koci" data-keywords="kue koci ketan kelapa basah tradisional jajanan pasar" data-name="Kue koci" data-price="1000">
               <div>
-                <h3>Snack</h3>
-                <p class="card-note">Jajanan pasar: lemper, koci, onde-onde, klepon</p>
-                <p class="price">Tanya harga</p>
+                <h4>Kue koci</h4>
+                <p class="card-note">Ketan isi kelapa manis</p>
+                <p class="price">Rp 1.000 / biji</p>
               </div>
               <div class="card-action"></div>
-            </div>
-          </article>
+            </article>
+            <article class="card" data-id="dadar-gulung" data-keywords="kue dadar gulung kelapa basah tradisional jajanan pasar" data-name="Dadar gulung" data-price="1000">
+              <div>
+                <h4>Dadar gulung</h4>
+                <p class="card-note">Dadar tipis isi kelapa manis</p>
+                <p class="price">Rp 1.000 / biji</p>
+              </div>
+              <div class="card-action"></div>
+            </article>
+            <article class="card" data-id="wajik" data-keywords="kue wajik ketan gula merah basah tradisional jajanan pasar" data-name="Wajik" data-price="1000">
+              <div>
+                <h4>Wajik</h4>
+                <p class="card-note">Ketan gula merah</p>
+                <p class="price">Rp 1.000 / biji</p>
+              </div>
+              <div class="card-action"></div>
+            </article>
+            <article class="card" data-id="kue-lapis" data-keywords="kue lapis kukus basah tradisional jajanan pasar" data-name="Kue lapis" data-price="1000">
+              <div>
+                <h4>Kue lapis</h4>
+                <p class="card-note">Kue kukus berlapis</p>
+                <p class="price">Rp 1.000 / biji</p>
+              </div>
+              <div class="card-action"></div>
+            </article>
+            <article class="card" data-id="onde-onde" data-keywords="kue onde-onde onde wijen tradisional jajanan pasar" data-name="Onde-onde" data-price="1000">
+              <div>
+                <h4>Onde-onde</h4>
+                <p class="card-note">Bertabur wijen</p>
+                <p class="price">Rp 1.000 / biji</p>
+              </div>
+              <div class="card-action"></div>
+            </article>
+            <article class="card" data-id="lemper" data-keywords="kue lemper ketan gurih tradisional jajanan pasar" data-name="Lemper" data-price="1000">
+              <div>
+                <h4>Lemper</h4>
+                <p class="card-note">Ketan gurih berisi</p>
+                <p class="price">Rp 1.000 / biji</p>
+              </div>
+              <div class="card-action"></div>
+            </article>
+          </div>
 
-          <article class="card card-wide" data-id="cakes" data-keywords="cakes kue bolu" data-name="Kue" data-price="45000">
-            <img src="assets/image/produk/cakes-product.jpg" alt="Kue krim putih dengan hiasan buah merah" width="600" height="600">
-            <div class="card-body">
-              <div>
-                <h3>Kue</h3>
-                <p class="price">Rp 45.000</p>
-              </div>
-              <div class="card-action"></div>
+          <div class="menu-side">
+            <div class="menu-group">
+              <h3>Gorengan dan donat</h3>
+              <article class="card" data-id="risol" data-keywords="risol risoles gorengan gurih" data-name="Risol" data-price="1000">
+                <div>
+                  <h4>Risol</h4>
+                  <p class="card-note">Gorengan gurih berisi</p>
+                  <p class="price">Rp 1.000 / biji</p>
+                </div>
+                <div class="card-action"></div>
+              </article>
+              <article class="card" data-id="donat-gula" data-keywords="donat donut tabur gula manis" data-name="Donat tabur gula" data-price="1000">
+                <div>
+                  <h4>Donat tabur gula</h4>
+                  <p class="card-note">Donat dengan taburan gula halus</p>
+                  <p class="price">Rp 1.000 / biji</p>
+                </div>
+                <div class="card-action"></div>
+              </article>
+              <article class="card" data-id="gorengan" data-keywords="gorengan gurih snack" data-name="Gorengan lainnya" data-price="1000">
+                <div>
+                  <h4>Gorengan lainnya</h4>
+                  <p class="card-note">Tulis jenisnya di catatan pesanan</p>
+                  <p class="price">Rp 1.000 / biji</p>
+                </div>
+                <div class="card-action"></div>
+              </article>
             </div>
-          </article>
 
-          <article class="card" data-id="donut" data-keywords="donuts donat" data-name="Donat" data-price="25000">
-            <img src="assets/image/produk/donut-product.jpg" alt="Donat berlapis glasir warna-warni" width="600" height="600" loading="lazy">
-            <div class="card-body">
-              <div>
-                <h3>Donat</h3>
-                <p class="price">Rp 25.000</p>
-              </div>
-              <div class="card-action"></div>
+            <div class="event-box">
+              <h3>Pesan banyak untuk acara?</h3>
+              <p>Yasinan, arisan, atau acara keluarga. Ceritakan tanggal acara, jumlah tamu, dan kue yang kamu mau. Minimal pesanan Rp 50.000.</p>
+              <a href="#contact" class="btn btn-primary wa-event"><svg class="icon"><use href="#i-chat"/></svg>Tanya pesanan acara</a>
             </div>
-          </article>
-
-          <article class="card" data-id="bread" data-keywords="bread roti" data-name="Roti" data-price="30000">
-            <img src="assets/image/produk/bread-product.jpg" alt="Aneka roti dalam keranjang anyaman" width="600" height="600" loading="lazy">
-            <div class="card-body">
-              <div>
-                <h3>Roti</h3>
-                <p class="price">Rp 30.000</p>
-              </div>
-              <div class="card-action"></div>
-            </div>
-          </article>
-
-          <article class="card" data-id="cookies" data-keywords="cookies kue kering" data-name="Cookies" data-price="">
-            <img src="assets/image/produk/cookies-product.jpg" alt="Sepiring cookies cokelat dan kacang" width="600" height="600" loading="lazy">
-            <div class="card-body">
-              <div>
-                <h3>Cookies</h3>
-                <p class="price">Tanya harga</p>
-              </div>
-              <div class="card-action"></div>
-            </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
@@ -166,8 +242,8 @@
       <div class="wrap">
         <h2 id="steps-title">Cara pesan</h2>
         <ol>
-          <li><svg class="icon"><use href="#i-plus"/></svg><h3>Pilih produk</h3><p>Tambahkan produk dan atur jumlahnya.</p></li>
-          <li><svg class="icon"><use href="#i-bag"/></svg><h3>Periksa keranjang</h3><p>Lihat total dan tulis catatan untuk pesananmu.</p></li>
+          <li><svg class="icon"><use href="#i-plus"/></svg><h3>Pilih kue</h3><p>Tambahkan kue dan ketik jumlah yang kamu perlukan.</p></li>
+          <li><svg class="icon"><use href="#i-bag"/></svg><h3>Periksa keranjang</h3><p>Isi nama, tanggal, jam, dan pilih diambil atau diantar.</p></li>
           <li><svg class="icon"><use href="#i-chat"/></svg><h3>Kirim lewat WhatsApp</h3><p>Isi pesan sudah disiapkan, kamu tinggal mengirimnya.</p></li>
         </ol>
       </div>
@@ -177,9 +253,9 @@
     <section id="about" class="about">
       <div class="wrap">
         <div class="about-text">
-          <h2>Jajanan pasar, roti, dan kue di satu toko</h2>
-          <p>BiNur Bakery & Cakes menyediakan berbagai kue dan roti tradisional khas Indonesia seperti lemper, koci, onde-onde, klepon, dan jajanan pasar lainnya.</p>
-          <p>Kami menjamin kualitas produk dan layanan bagi pelanggan setia kami.</p>
+          <h2>Usaha kue rumahan dari Belilas</h2>
+          <p>Kue BiNur membuat kue tradisional, gorengan, dan donat di dapur rumah. Sehari-hari kue kami dititipkan di warung-warung.</p>
+          <p>Kami juga menerima pesanan dalam jumlah banyak untuk yasinan, arisan, dan acara kecil lainnya.</p>
         </div>
       </div>
     </section>
@@ -191,6 +267,7 @@
           <h2>Ada pertanyaan? Hubungi kami</h2>
           <ul>
             <li><svg class="icon"><use href="#i-pin"/></svg><div><h3>Alamat</h3><a href="https://www.google.com/maps/search/?api=1&query=Jl.+Lintas+Timur+Belilas" target="_blank" rel="noopener">Jl. Lintas Timur Belilas</a></div></li>
+            <li><svg class="icon"><use href="#i-bag"/></svg><div><h3>Antar dan ambil</h3><p>Desa Seresam: diantar atau ambil sendiri</p><p>DK 1 dan sekitarnya: ambil di Warung Buk Ndut</p></div></li>
             <li><svg class="icon"><use href="#i-phone"/></svg><div><h3>Telepon & WhatsApp</h3><a href="tel:+6282291587485">082291587485</a></div></li>
             <li><svg class="icon"><use href="#i-mail"/></svg><div><h3>Email</h3><a href="mailto:binurbakery@gmail.com">binurbakery@gmail.com</a></div></li>
             <li><svg class="icon"><use href="#i-instagram"/></svg><div><h3>Instagram</h3><p>BiNurBakery</p></div></li>
@@ -229,8 +306,8 @@
     <div class="wrap">
       <div class="footer-main">
         <div class="footer-brand">
-          <a href="#home" class="logo">BiNur <span>Bakery</span></a>
-          <p>Roti dan kue tradisional khas Indonesia untuk melengkapi menu acaramu.</p>
+          <a href="#home" class="logo">Kue <span>BiNur</span></a>
+          <p>Kue tradisional rumahan untuk yasinan, arisan, dan acara keluarga.</p>
           <a href="#contact" class="btn btn-primary wa-chat"><svg class="icon"><use href="#i-chat"/></svg>Chat WhatsApp</a>
         </div>
 
@@ -261,7 +338,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; <span id="year">2026</span> BiNur Bakery & Cakes</p>
+        <p>&copy; <span id="year">2026</span> Kue BiNur</p>
         <p>Dibuat oleh <a href="https://github.com/Ramdanskuy" target="_blank" rel="noopener">Muhammad Ramdan</a></p>
       </div>
     </div>
@@ -281,15 +358,53 @@
         <button type="button" class="icon-btn close-cart" aria-label="Tutup keranjang"><svg class="icon"><use href="#i-x"/></svg></button>
       </div>
       <div class="cart-empty">
-        <p>Keranjang masih kosong. Pilih produk dulu, ya.</p>
+        <p>Keranjang masih kosong. Pilih kue dulu, ya.</p>
         <a href="#products" class="btn btn-primary close-cart">Lihat menu</a>
       </div>
       <div class="cart-scroll">
         <ul class="cart-items"></ul>
-        <div class="field cart-order-note">
-          <label for="order-note">Catatan pesanan <span>(opsional)</span></label>
-          <textarea id="order-note" rows="3" placeholder="Contoh: untuk acara hari Sabtu, diambil jam 8 pagi"></textarea>
-        </div>
+        <form class="order-form" novalidate>
+          <h3>Detail pesanan</h3>
+          <div class="field">
+            <label for="order-name">Nama</label>
+            <input type="text" id="order-name" name="name" autocomplete="name" aria-describedby="order-name-error">
+            <p class="field-error" id="order-name-error" hidden></p>
+          </div>
+          <fieldset class="field">
+            <legend>Cara terima</legend>
+            <div class="choice">
+              <label><input type="radio" name="method" value="antar"><span>Diantar <small>Khusus Desa Seresam</small></span></label>
+              <label><input type="radio" name="method" value="ambil-seresam" checked><span>Ambil sendiri <small>Di Desa Seresam</small></span></label>
+              <label><input type="radio" name="method" value="ambil-warung"><span>Ambil di Warung Buk Ndut <small>Untuk DK 1 dan sekitarnya</small></span></label>
+            </div>
+          </fieldset>
+          <div class="field" id="order-address-field" hidden>
+            <label for="order-address">Alamat di Desa Seresam</label>
+            <textarea id="order-address" name="address" rows="2" autocomplete="street-address" placeholder="Nama jalan, nomor rumah, patokan" aria-describedby="order-address-error order-address-hint"></textarea>
+            <p class="field-error" id="order-address-error" hidden></p>
+            <p class="field-hint" id="order-address-hint">Ongkos kirim dikonfirmasi lewat WhatsApp.</p>
+          </div>
+          <div class="order-when">
+            <div class="field">
+              <label for="order-date">Tanggal</label>
+              <input type="date" id="order-date" name="date" aria-describedby="order-date-error">
+              <p class="field-error" id="order-date-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="order-time">Jam <span>(WIB)</span></label>
+              <select id="order-time" name="time" aria-describedby="order-time-error"></select>
+              <p class="field-error" id="order-time-error" hidden></p>
+            </div>
+          </div>
+          <div class="field">
+            <label class="check"><input type="checkbox" id="order-event" name="event" value="ya" aria-describedby="order-event-error"><span>Pesanan untuk acara <small>Minimal Rp 50.000</small></span></label>
+            <p class="field-error" id="order-event-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="order-note">Catatan <span>(opsional)</span></label>
+            <textarea id="order-note" name="note" rows="2" placeholder="Contoh: untuk yasinan, gorengannya tahu isi"></textarea>
+          </div>
+        </form>
       </div>
       <div class="cart-footer">
         <div class="cart-total"><span>Total</span><strong></strong></div>
