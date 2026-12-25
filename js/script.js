@@ -8,6 +8,8 @@ const CLOSE_HOUR = 21;
 const MAX_QTY = 9999;
 // Minimal total untuk pesanan acara. Jika diubah, ganti juga teksnya di index.html
 const MIN_EVENT_ORDER = 50000;
+// Pesanan acara harus masuk paling lambat sekian hari sebelumnya. Teksnya juga ada di index.html
+const EVENT_NOTICE_DAYS = 1;
 // Pilihan "Cara terima" seperti yang tertulis di pesan WhatsApp
 const METHODS = {
   antar: 'Diantar (Desa Seresam)',
@@ -307,6 +309,13 @@ function storeNow() {
   return { date, time: time.replace(':', '.') };
 }
 
+// Tanggal terdekat yang bisa dipilih: hari ini, atau beberapa hari lagi untuk pesanan acara
+function earliestDate() {
+  const date = new Date(`${storeNow().date}T00:00:00Z`);
+  if (orderFields.event.checked) date.setUTCDate(date.getUTCDate() + EVENT_NOTICE_DAYS);
+  return date.toISOString().slice(0, 10);
+}
+
 // '2026-12-26' menjadi 'Sabtu, 26 Desember 2026'
 function longDate(date) {
   return new Date(`${date}T00:00:00Z`).toLocaleDateString('id-ID', {
@@ -326,7 +335,7 @@ orderFields.time.innerHTML = '<option value="">Pilih jam</option>'
 // Sesuaikan formulir: alamat hanya untuk pesanan diantar, jam yang sudah lewat tidak bisa dipilih
 function refreshOrderForm() {
   const now = storeNow();
-  orderFields.date.min = now.date;
+  orderFields.date.min = earliestDate();
   [...orderFields.time.options].forEach((option) => {
     option.disabled = option.value !== '' && orderFields.date.value === now.date && option.value <= now.time;
   });
@@ -342,6 +351,7 @@ function orderErrors() {
   if (method === 'antar' && !address) errors.address = 'Isi alamat pengantaran.';
   if (!date) errors.date = 'Pilih tanggal.';
   else if (date < now.date) errors.date = 'Tanggal ini sudah lewat.';
+  else if (date < earliestDate()) errors.date = `Pesanan acara paling cepat untuk ${longDate(earliestDate())}.`;
   else if (date === now.date && orderTimes[orderTimes.length - 1] <= now.time) errors.date = 'Hari ini sudah tidak bisa, pilih besok.';
   if (!time) errors.time = 'Pilih jam.';
   // Kue yang harganya masih ditanyakan tidak bisa dihitung, jadi minimalnya tidak diperiksa
@@ -377,6 +387,8 @@ function loadOrder() {
 orderForm.addEventListener('input', (e) => {
   refreshOrderForm();
   showFieldError(e.target.name);
+  // Tanggal yang sudah dipilih bisa jadi terlalu dekat setelah "Pesanan untuk acara" dicentang
+  if (e.target.name === 'event') showFieldError('date', orderFields.date.value ? orderErrors().date : '');
   try {
     sessionStorage.setItem(ORDER_KEY, JSON.stringify(orderDetails()));
   } catch (err) {

@@ -254,7 +254,7 @@
 
           <div class="event-box">
             <h3>Pesan banyak untuk acara?</h3>
-            <p>Yasinan, arisan, atau acara keluarga. Ceritakan tanggal acara, jumlah tamu, dan kue yang kamu mau. Minimal pesanan Rp&nbsp;50.000.</p>
+            <p>Yasinan, arisan, atau acara keluarga. Ceritakan tanggal acara, jumlah tamu, dan kue yang kamu mau. Minimal pesanan Rp&nbsp;50.000, dan pesan paling lambat 1 hari sebelum acara.</p>
             <a href="#contact" class="btn btn-primary wa-event"><svg class="icon"><use href="#i-chat"/></svg>Tanya pesanan acara</a>
           </div>
         </div>
@@ -408,6 +408,10 @@
             <p class="field-error" id="order-address-error" hidden></p>
             <p class="field-hint" id="order-address-hint">Ongkos kirim dikonfirmasi lewat WhatsApp.</p>
           </div>
+          <div class="field">
+            <label class="check"><input type="checkbox" id="order-event" name="event" value="ya" aria-describedby="order-event-error"><span>Pesanan untuk acara <small>Minimal Rp 50.000, dipesan paling lambat 1 hari sebelumnya</small></span></label>
+            <p class="field-error" id="order-event-error" hidden></p>
+          </div>
           <div class="order-when">
             <div class="field">
               <label for="order-date">Tanggal</label>
@@ -419,10 +423,6 @@
               <select id="order-time" name="time" aria-describedby="order-time-error"></select>
               <p class="field-error" id="order-time-error" hidden></p>
             </div>
-          </div>
-          <div class="field">
-            <label class="check"><input type="checkbox" id="order-event" name="event" value="ya" aria-describedby="order-event-error"><span>Pesanan untuk acara <small>Minimal Rp 50.000</small></span></label>
-            <p class="field-error" id="order-event-error" hidden></p>
           </div>
           <div class="field">
             <label for="order-note">Catatan <span>(opsional)</span></label>
