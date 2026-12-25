@@ -72,12 +72,12 @@ window.addEventListener('scroll', markCurrentSection, { passive: true });
 window.addEventListener('resize', markCurrentSection);
 markCurrentSection();
 
-// Header mengecil setelah halaman digulir sedikit
+// Header mulai melayang setelah halaman digulir sedikit
 const siteHeader = $('.site-header');
-const shrinkHeader = () => siteHeader.classList.toggle('scrolled', window.scrollY > 40);
+const floatHeader = () => siteHeader.classList.toggle('scrolled', window.scrollY > 40);
 
-window.addEventListener('scroll', shrinkHeader, { passive: true });
-shrinkHeader();
+window.addEventListener('scroll', floatHeader, { passive: true });
+floatHeader();
 
 // STATUS BUKA / TUTUP
 function showOpenStatus() {

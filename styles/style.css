@@ -14,7 +14,6 @@
   --font-body: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
   --gutter: max(5vw, 20px);
   --header: 72px;
-  --header-small: 56px;
 }
 
 * {
@@ -220,7 +219,6 @@ textarea:focus {
   top: 0;
   z-index: 20;
   padding-inline: var(--gutter);
-  background: var(--pandan);
   color: var(--white);
 }
 
@@ -231,23 +229,35 @@ textarea:focus {
   height: var(--header);
 }
 
-/* Header selalu menempel di atas. Saat halaman digulir, header mengecil dan diberi bayangan.
+/* Latar header dipisah supaya bisa berubah bentuk tanpa mengubah tinggi header,
+   jadi isi halaman tidak bergeser */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--pandan);
+}
+
+/* Saat halaman digulir, header lepas dari tepi layar dan melayang.
    Kelas .scrolled dipasang oleh script.js */
 .site-header.scrolled {
-  /* Pengganti tinggi yang berkurang, supaya isi halaman tidak bergeser */
-  margin-bottom: calc(var(--header) - var(--header-small));
-  background: rgb(18 63 46 / .94);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 6px 24px rgb(8 28 20 / .28);
+  /* Bagian di luar navbar yang melayang tidak menghalangi klik */
+  pointer-events: none;
+}
+
+.site-header.scrolled::before {
+  inset: 8px max(12px, (100% - 1100px) / 2);
+  border-radius: 28px;
+  background: rgb(18 63 46 / .92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .14), 0 10px 30px rgb(8 28 20 / .32);
 }
 
 .site-header.scrolled .wrap {
-  height: var(--header-small);
-}
-
-.site-header.scrolled .logo {
-  font-size: 1.35rem;
+  max-width: 1052px;
+  pointer-events: auto;
 }
 
 .logo {
@@ -1057,6 +1067,13 @@ textarea:focus {
     display: flex;
   }
 
+  /* Menu ikut melayang di bawah navbar */
+  .scrolled .site-nav {
+    inset: 100% 12px auto;
+    padding: 10px;
+    border-radius: 28px;
+  }
+
   .site-nav a {
     padding: 13px 16px;
     font-size: 1.125rem;
@@ -1099,6 +1116,14 @@ textarea:focus {
 @media (max-width: 640px) {
   :root {
     --header: 64px;
+  }
+
+  .site-header.scrolled::before {
+    inset-block: 5px;
+  }
+
+  .site-header.scrolled .wrap {
+    padding-inline: 12px 2px;
   }
 
   .hero-text {
@@ -1203,16 +1228,16 @@ textarea:focus {
     translate: 0 1px;
   }
 
-  .site-header {
-    transition: margin-bottom .25s, background-color .25s, box-shadow .25s;
+  .site-header::before {
+    transition: inset .45s cubic-bezier(.2, .8, .2, 1), border-radius .45s, background-color .3s, box-shadow .3s;
   }
 
   .site-header .wrap {
-    transition: height .25s;
+    transition: max-width .45s cubic-bezier(.2, .8, .2, 1), padding .45s cubic-bezier(.2, .8, .2, 1);
   }
 
-  .site-header .logo {
-    transition: font-size .25s;
+  .site-nav.active {
+    animation: fade-in .2s;
   }
 
   /* Pembuka halaman */
