@@ -448,11 +448,6 @@ textarea:focus {
   align-items: start;
 }
 
-.menu-side {
-  display: grid;
-  gap: 48px;
-}
-
 .menu-group > h3,
 .event-box h3 {
   color: var(--pandan);
@@ -476,12 +471,32 @@ textarea:focus {
   flex: 1;
 }
 
-.card > img {
-  flex: none;
-  width: 84px;
-  height: 84px;
+/* Kue yang ada fotonya: foto besar, tiga kolom */
+.menu-photos {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px 24px;
+}
+
+.menu-photos > h3 {
+  grid-column: 1 / -1;
+  margin-bottom: -8px;
+}
+
+.menu-photos .card {
+  flex-wrap: wrap;
+  align-content: start;
+  padding: 0;
+  border: 0;
+}
+
+.menu-photos .card > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 16px;
+  border-radius: 22px;
 }
 
 .card h4 {
@@ -986,6 +1001,19 @@ textarea:focus {
 }
 
 /* TABLET */
+@media (max-width: 1100px) {
+  /* Teks di atas, foto di bawah, supaya semua kue di foto terlihat */
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto min(84vw, max(480px, 60vw));
+    min-height: 0;
+  }
+
+  .hero-text {
+    padding: 44px var(--gutter);
+  }
+}
+
 @media (max-width: 900px) {
   .site-header .wrap {
     justify-content: space-between;
@@ -1031,18 +1059,26 @@ textarea:focus {
   .product-grid {
     grid-template-columns: 1fr;
   }
+
+  .menu-photos .card > div {
+    flex: 1 0 100%;
+  }
+
+  .menu-photos .add-to-cart,
+  .menu-photos .stepper {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .menu-photos .stepper {
+    justify-content: space-between;
+  }
 }
 
 /* HP */
 @media (max-width: 640px) {
   :root {
     --header: 64px;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 300px;
-    min-height: 0;
   }
 
   .hero-text {
@@ -1060,6 +1096,16 @@ textarea:focus {
   .card {
     gap: 12px;
   }
+
+  .menu-photos {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 14px;
+  }
+
+  .menu-photos .card > img {
+    border-radius: 18px;
+  }
+
 
   .steps ol {
     grid-template-columns: 1fr;
@@ -1188,7 +1234,7 @@ textarea:focus {
   }
 
   @keyframes photo-zoom {
-    to { transform: scale(1.1); }
+    to { transform: scale(1.04); }
   }
 
   @keyframes edge-slide {

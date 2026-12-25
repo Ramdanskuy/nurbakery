@@ -20,7 +20,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Kue BiNur, dengan gambar tampah berisi kue tradisional">
+  <meta property="og:image:alt" content="Kue BiNur, dengan foto risol, donat, onde-onde, koci, bakpao, dan roti goreng">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Info toko untuk Google. Samakan dengan bagian kontak dan jam buka di halaman ini. -->
@@ -107,7 +107,7 @@
     <section id="home" class="hero">
       <div class="hero-text">
         <h1>Kue tradisional rumahan untuk yasinan, arisan, dan acara keluarga</h1>
-        <p>Ada koci, dadar gulung, wajik, kue lapis, risol, sampai donat tabur gula. Pesan lewat WhatsApp untuk acaramu.</p>
+        <p>Ada koci, onde-onde, risol, roti goreng, bakpao, sampai donat tabur gula. Pesan lewat WhatsApp untuk acaramu.</p>
         <div class="actions">
           <a href="#products" class="btn btn-primary">Lihat menu</a>
           <a href="#contact" class="btn btn-ghost wa-chat"><svg class="icon"><use href="#i-chat"/></svg>Tanya lewat WhatsApp</a>
@@ -115,7 +115,10 @@
         <p class="hours"><strong class="open-status" hidden></strong><span>Setiap hari, 06.00-21.00 WIB</span></p>
       </div>
       <div class="hero-photo">
-        <img src="assets/image/tampah.svg" alt="Ilustrasi tampah berisi koci, dadar gulung, wajik, kue lapis, onde-onde, risol, dan donat tabur gula">
+        <picture>
+          <source media="(max-width: 1100px)" srcset="assets/image/kue/semua-kue.jpg">
+          <img src="assets/image/kue/semua-kue-tinggi.jpg" alt="Risol, donat, onde-onde, koci, bakpao, dan roti goreng buatan Kue BiNur">
+        </picture>
       </div>
       <!-- Parutan kelapa yang jatuh, diisi oleh script.js -->
       <div class="flakes" aria-hidden="true"></div>
@@ -125,7 +128,8 @@
          Ubah harga: ganti data-price (angka) DAN teks di class "price".
          data-price kosong = harga perlu ditanyakan.
          data-keywords = kata yang bisa ditemukan lewat pencarian (huruf kecil).
-         Tambah foto: taruh <img src="..." alt="..."> sebagai baris pertama di dalam <article>. -->
+         Kue yang sudah ada fotonya ditaruh di "Dari dapur kami", dengan <img> sebagai baris pertama di dalam <article>.
+         Kue tanpa foto ditaruh di "Bisa juga dipesan". -->
     <section id="products" class="products">
       <div class="wrap">
         <div class="products-head">
@@ -146,16 +150,66 @@
         </div>
 
         <div class="product-grid">
-          <div class="menu-group">
-            <h3>Kue tradisional</h3>
-            <article class="card" data-id="koci" data-keywords="kue koci ketan kelapa basah tradisional jajanan pasar" data-name="Kue koci" data-price="1000">
+          <div class="menu-group menu-photos">
+            <h3>Dari dapur kami</h3>
+            <article class="card" data-id="koci" data-keywords="kue koci daun ketan kelapa basah tradisional jajanan pasar" data-name="Kue koci" data-price="1000">
+              <img src="assets/image/kue/koci.jpg" alt="Kue koci dibungkus daun pisang" width="700" height="700" loading="lazy">
               <div>
                 <h4>Kue koci</h4>
-                <p class="card-note">Ketan isi kelapa manis</p>
+                <p class="card-note">Ketan isi kelapa, dibungkus daun</p>
                 <p class="price">Rp 1.000 / biji</p>
               </div>
               <div class="card-action"></div>
             </article>
+            <article class="card" data-id="onde-onde" data-keywords="kue onde-onde onde wijen tradisional jajanan pasar" data-name="Onde-onde" data-price="1000">
+              <img src="assets/image/kue/onde-onde.jpg" alt="Onde-onde bertabur wijen" width="700" height="700" loading="lazy">
+              <div>
+                <h4>Onde-onde</h4>
+                <p class="card-note">Bertabur wijen</p>
+                <p class="price">Rp 1.000 / biji</p>
+              </div>
+              <div class="card-action"></div>
+            </article>
+            <article class="card" data-id="risol" data-keywords="risol risoles gorengan gurih" data-name="Risol" data-price="1000">
+              <img src="assets/image/kue/risol.jpg" alt="Risol goreng berwarna cokelat keemasan" width="700" height="700" loading="lazy">
+              <div>
+                <h4>Risol</h4>
+                <p class="card-note">Gorengan gurih berisi</p>
+                <p class="price">Rp 1.000 / biji</p>
+              </div>
+              <div class="card-action"></div>
+            </article>
+            <article class="card" data-id="donat-gula" data-keywords="donat donut tabur gula manis" data-name="Donat tabur gula" data-price="1000">
+              <img src="assets/image/kue/donat.jpg" alt="Lima donat goreng" width="700" height="700" loading="lazy">
+              <div>
+                <h4>Donat tabur gula</h4>
+                <p class="card-note">Donat dengan taburan gula halus</p>
+                <p class="price">Rp 1.000 / biji</p>
+              </div>
+              <div class="card-action"></div>
+            </article>
+            <article class="card" data-id="roti-goreng" data-keywords="roti goreng gorengan" data-name="Roti goreng" data-price="1000">
+              <img src="assets/image/kue/roti-goreng.jpg" alt="Roti goreng bulat" width="700" height="700" loading="lazy">
+              <div>
+                <h4>Roti goreng</h4>
+                <p class="card-note">Roti bulat yang digoreng</p>
+                <p class="price">Rp 1.000 / biji</p>
+              </div>
+              <div class="card-action"></div>
+            </article>
+            <article class="card" data-id="bakpao" data-keywords="bakpao bakpau roti kukus" data-name="Bakpao" data-price="1000">
+              <img src="assets/image/kue/bakpao.jpg" alt="Tiga bakpao putih" width="700" height="700" loading="lazy">
+              <div>
+                <h4>Bakpao</h4>
+                <p class="card-note">Roti kukus putih yang lembut</p>
+                <p class="price">Rp 1.000 / biji</p>
+              </div>
+              <div class="card-action"></div>
+            </article>
+          </div>
+
+          <div class="menu-group">
+            <h3>Bisa juga dipesan</h3>
             <article class="card" data-id="dadar-gulung" data-keywords="kue dadar gulung kelapa basah tradisional jajanan pasar" data-name="Dadar gulung" data-price="1000">
               <div>
                 <h4>Dadar gulung</h4>
@@ -180,14 +234,6 @@
               </div>
               <div class="card-action"></div>
             </article>
-            <article class="card" data-id="onde-onde" data-keywords="kue onde-onde onde wijen tradisional jajanan pasar" data-name="Onde-onde" data-price="1000">
-              <div>
-                <h4>Onde-onde</h4>
-                <p class="card-note">Bertabur wijen</p>
-                <p class="price">Rp 1.000 / biji</p>
-              </div>
-              <div class="card-action"></div>
-            </article>
             <article class="card" data-id="lemper" data-keywords="kue lemper ketan gurih tradisional jajanan pasar" data-name="Lemper" data-price="1000">
               <div>
                 <h4>Lemper</h4>
@@ -196,42 +242,20 @@
               </div>
               <div class="card-action"></div>
             </article>
+            <article class="card" data-id="gorengan" data-keywords="gorengan gurih snack" data-name="Gorengan lainnya" data-price="1000">
+              <div>
+                <h4>Gorengan lainnya</h4>
+                <p class="card-note">Tulis jenisnya di catatan pesanan</p>
+                <p class="price">Rp 1.000 / biji</p>
+              </div>
+              <div class="card-action"></div>
+            </article>
           </div>
 
-          <div class="menu-side">
-            <div class="menu-group">
-              <h3>Gorengan dan donat</h3>
-              <article class="card" data-id="risol" data-keywords="risol risoles gorengan gurih" data-name="Risol" data-price="1000">
-                <div>
-                  <h4>Risol</h4>
-                  <p class="card-note">Gorengan gurih berisi</p>
-                  <p class="price">Rp 1.000 / biji</p>
-                </div>
-                <div class="card-action"></div>
-              </article>
-              <article class="card" data-id="donat-gula" data-keywords="donat donut tabur gula manis" data-name="Donat tabur gula" data-price="1000">
-                <div>
-                  <h4>Donat tabur gula</h4>
-                  <p class="card-note">Donat dengan taburan gula halus</p>
-                  <p class="price">Rp 1.000 / biji</p>
-                </div>
-                <div class="card-action"></div>
-              </article>
-              <article class="card" data-id="gorengan" data-keywords="gorengan gurih snack" data-name="Gorengan lainnya" data-price="1000">
-                <div>
-                  <h4>Gorengan lainnya</h4>
-                  <p class="card-note">Tulis jenisnya di catatan pesanan</p>
-                  <p class="price">Rp 1.000 / biji</p>
-                </div>
-                <div class="card-action"></div>
-              </article>
-            </div>
-
-            <div class="event-box">
-              <h3>Pesan banyak untuk acara?</h3>
-              <p>Yasinan, arisan, atau acara keluarga. Ceritakan tanggal acara, jumlah tamu, dan kue yang kamu mau. Minimal pesanan Rp 50.000.</p>
-              <a href="#contact" class="btn btn-primary wa-event"><svg class="icon"><use href="#i-chat"/></svg>Tanya pesanan acara</a>
-            </div>
+          <div class="event-box">
+            <h3>Pesan banyak untuk acara?</h3>
+            <p>Yasinan, arisan, atau acara keluarga. Ceritakan tanggal acara, jumlah tamu, dan kue yang kamu mau. Minimal pesanan Rp&nbsp;50.000.</p>
+            <a href="#contact" class="btn btn-primary wa-event"><svg class="icon"><use href="#i-chat"/></svg>Tanya pesanan acara</a>
           </div>
         </div>
       </div>
