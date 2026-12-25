@@ -14,6 +14,7 @@
   --font-body: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
   --gutter: max(5vw, 20px);
   --header: 72px;
+  --header-small: 56px;
 }
 
 * {
@@ -228,6 +229,25 @@ textarea:focus {
   align-items: center;
   gap: 24px;
   height: var(--header);
+}
+
+/* Header selalu menempel di atas. Saat halaman digulir, header mengecil dan diberi bayangan.
+   Kelas .scrolled dipasang oleh script.js */
+.site-header.scrolled {
+  /* Pengganti tinggi yang berkurang, supaya isi halaman tidak bergeser */
+  margin-bottom: calc(var(--header) - var(--header-small));
+  background: rgb(18 63 46 / .94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 24px rgb(8 28 20 / .28);
+}
+
+.site-header.scrolled .wrap {
+  height: var(--header-small);
+}
+
+.site-header.scrolled .logo {
+  font-size: 1.35rem;
 }
 
 .logo {
@@ -1181,6 +1201,18 @@ textarea:focus {
   .btn:active,
   .add-to-cart:active {
     translate: 0 1px;
+  }
+
+  .site-header {
+    transition: margin-bottom .25s, background-color .25s, box-shadow .25s;
+  }
+
+  .site-header .wrap {
+    transition: height .25s;
+  }
+
+  .site-header .logo {
+    transition: font-size .25s;
   }
 
   /* Pembuka halaman */
