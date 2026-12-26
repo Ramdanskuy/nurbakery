@@ -75,8 +75,28 @@ markCurrentSection();
 // Header mulai melayang setelah halaman digulir sedikit
 const siteHeader = $('.site-header');
 const floatHeader = () => siteHeader.classList.toggle('scrolled', window.scrollY > 40);
+const showHeader = () => siteHeader.classList.remove('tucked');
 
-window.addEventListener('scroll', floatHeader, { passive: true });
+// Navbar menghilang ke atas saat digulir ke bawah, dan muncul lagi saat digulir ke atas
+let lastScroll = window.scrollY;
+
+function tuckHeader() {
+  // Dibatasi supaya pantulan gulir di ujung halaman (iPhone) tidak dianggap berganti arah
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const scroll = Math.min(Math.max(window.scrollY, 0), maxScroll);
+  // Geseran kecil diabaikan supaya navbar tidak berkedip
+  if (Math.abs(scroll - lastScroll) < 6 && scroll > 40) return;
+  // Tetap terlihat saat menu terbuka atau saat dipakai dengan keyboard
+  const inUse = siteNav.classList.contains('active') || siteHeader.querySelector(':focus-visible');
+  siteHeader.classList.toggle('tucked', scroll > lastScroll && scroll > 120 && !inUse);
+  lastScroll = scroll;
+}
+
+window.addEventListener('scroll', () => {
+  floatHeader();
+  tuckHeader();
+}, { passive: true });
+siteHeader.addEventListener('focusin', showHeader);
 floatHeader();
 
 // STATUS BUKA / TUTUP
@@ -150,6 +170,7 @@ function changeQty(id, amount) {
   }
   renderCart();
   showFieldError('event');
+  showHeader(); // supaya jumlah di ikon keranjang terlihat berubah
 
   cartCount.classList.remove('bump');
   void cartCount.offsetWidth; // ulangi animasi dari awal
@@ -286,7 +307,8 @@ function flyToCart(id) {
   const startX = from.left + from.width / 2 - size / 2;
   const startY = from.top + from.height / 2 - size / 2;
   const moveX = to.left + to.width / 2 - size / 2 - startX;
-  const moveY = to.top + to.height / 2 - size / 2 - startY;
+  // Dihitung dari posisi navbar saat tampil, karena navbar bisa sedang bergerak turun
+  const moveY = to.top - siteHeader.getBoundingClientRect().top + to.height / 2 - size / 2 - startY;
 
   const copy = document.createElement('img');
   copy.className = 'flying-photo';

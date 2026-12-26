@@ -246,6 +246,11 @@ textarea:focus {
   pointer-events: none;
 }
 
+/* Navbar disembunyikan ke atas saat digulir ke bawah. Kelas .tucked dipasang oleh script.js */
+.site-header.tucked {
+  translate: 0 -130%;
+}
+
 .site-header.scrolled::before {
   inset: 8px max(12px, (100% - 1100px) / 2);
   border-radius: 28px;
@@ -1226,6 +1231,10 @@ textarea:focus {
   .btn:active,
   .add-to-cart:active {
     translate: 0 1px;
+  }
+
+  .site-header {
+    transition: translate .4s cubic-bezier(.2, .8, .2, 1);
   }
 
   .site-header::before {
