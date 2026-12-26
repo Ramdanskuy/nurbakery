@@ -544,13 +544,94 @@ textarea:focus {
 }
 
 .event-box {
-  padding: clamp(24px, 3vw, 36px);
+  display: grid;
+  gap: 20px;
+  padding: clamp(22px, 3vw, 36px);
   border-radius: 28px;
   background: var(--pandan-soft);
+  /* Jarak saat dibuka dari menu navigasi */
+  scroll-margin-top: 20px;
 }
 
-.event-box p {
-  margin: 10px 0 22px;
+.event-intro {
+  margin-top: -10px;
+}
+
+.event-box fieldset {
+  border: 0;
+}
+
+.event-box legend span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.picks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.picks label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1.5px solid #8ba08f;
+  border-radius: 14px;
+  background: var(--white);
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.picks input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  accent-color: var(--orange);
+}
+
+.picks label:has(:checked) {
+  border-color: var(--pandan);
+  background: var(--pandan);
+  color: var(--white);
+}
+
+.package-total {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.package-total p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+}
+
+.package-price {
+  color: var(--brown);
+  font-size: 1.4rem;
+}
+
+.package-note {
+  margin-top: 4px;
+  color: var(--brown);
+  font-weight: 600;
+}
+
+.event-rules {
+  color: var(--muted);
+}
+
+.event-rules a {
+  color: var(--pandan);
+  font-weight: 700;
 }
 
 .price {
@@ -993,7 +1074,8 @@ textarea:focus {
   border-color: #b3261e;
 }
 
-.order-form [aria-invalid="true"] {
+.order-form [aria-invalid="true"],
+.event-box [aria-invalid="true"] {
   border-color: #b3261e;
 }
 

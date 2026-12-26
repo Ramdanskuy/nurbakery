@@ -445,6 +445,89 @@ $('.checkout-btn').addEventListener('click', (e) => {
 loadOrder();
 refreshOrderForm();
 
+// PAKET ACARA
+// Satu biji setiap jenis kue untuk setiap tamu, lalu dimasukkan ke keranjang sebagai pesanan acara
+const packageForm = $('#paket');
+const guestsInput = $('#guests');
+let lastPackage = [];
+
+$('.picks').innerHTML = Object.entries(products)
+  .filter(([, { card }]) => !('noPackage' in card.dataset))
+  .map(([id, { name }]) => `<label><input type="checkbox" value="${id}"><span>${name}</span></label>`)
+  .join('');
+
+function packageDetails() {
+  const guests = Math.floor(Number(guestsInput.value));
+  const ids = [...packageForm.querySelectorAll('.picks :checked')].map((input) => input.value);
+  return {
+    guests,
+    ids,
+    total: ids.reduce((sum, id) => sum + (products[id].price || 0) * guests, 0),
+    hasUnpriced: ids.some((id) => !products[id].price),
+  };
+}
+
+function packageError(name, text = '') {
+  $(`#${name}-error`).textContent = text;
+  $(`#${name}-error`).hidden = !text;
+}
+
+function renderPackage() {
+  const { guests, ids, total, hasUnpriced } = packageDetails();
+  const ready = guests > 0 && guests <= MAX_QTY && ids.length > 0;
+  $('.package-total').hidden = !ready;
+  if (!ready) return;
+  $('.package-count').textContent = `${guests} tamu x ${ids.length} kue = ${(guests * ids.length).toLocaleString('id-ID')} biji`;
+  $('.package-price').textContent = total ? rupiah(total) : 'Tanya harga';
+
+  const short = hasUnpriced ? 0 : MIN_EVENT_ORDER - total;
+  $('.package-note').hidden = !(short > 0 || (hasUnpriced && total));
+  $('.package-note').textContent = short > 0
+    ? `Kurang ${rupiah(short)} lagi untuk minimal pesanan acara.`
+    : 'Belum termasuk kue yang harganya perlu ditanyakan.';
+}
+
+packageForm.addEventListener('input', (e) => {
+  packageError(e.target === guestsInput ? 'guests' : 'picks');
+  if (e.target === guestsInput) guestsInput.removeAttribute('aria-invalid');
+  renderPackage();
+});
+
+packageForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const { guests, ids, total, hasUnpriced } = packageDetails();
+  let guestsError = '';
+  if (!(guests > 0)) guestsError = 'Isi jumlah tamu.';
+  else if (guests > MAX_QTY) guestsError = `Paling banyak ${MAX_QTY.toLocaleString('id-ID')} tamu.`;
+  packageError('guests', guestsError);
+  guestsInput.setAttribute('aria-invalid', Boolean(guestsError));
+  packageError('picks', ids.length ? '' : 'Pilih minimal satu kue.');
+  if (guestsError) guestsInput.focus();
+  else if (!ids.length) packageForm.querySelector('.picks input').focus();
+  if (guestsError || !ids.length) return;
+  if (!hasUnpriced && total < MIN_EVENT_ORDER) {
+    packageError('picks', `Tambah tamu atau jenis kue. Minimal pesanan acara ${rupiah(MIN_EVENT_ORDER)}.`);
+    return;
+  }
+
+  // Paket yang diubah menggantikan paket sebelumnya, tidak ditambahkan dua kali.
+  // Kue yang jumlahnya sudah diubah sendiri di keranjang tidak ikut dihapus
+  lastPackage.forEach(({ id, qty }) => {
+    if (!ids.includes(id) && cart[id] === qty) changeQty(id, -qty);
+  });
+  ids.forEach((id) => changeQty(id, guests - (cart[id] || 0)));
+  lastPackage = ids.map((id) => ({ id, qty: guests }));
+
+  orderFields.event.checked = true;
+  orderFields.event.dispatchEvent(new Event('input', { bubbles: true }));
+  cartDialog.showModal();
+  $('.cart-scroll').scrollTop = 0;
+  $('#cart-live').textContent = `Paket untuk ${guests} tamu masuk ke keranjang`;
+});
+
+// Browser bisa mengisi kembali formulir saat halaman dimuat ulang
+renderPackage();
+
 $$('.open-cart').forEach((button) => {
   button.onclick = () => {
     refreshOrderForm();
@@ -483,7 +566,6 @@ function searchProducts() {
   $$('.menu-group').forEach((group) => {
     group.hidden = !group.querySelector('.card:not([hidden])');
   });
-  $('.event-box').hidden = query !== '';
   searchStatus.hidden = query === '';
   searchStatus.querySelector('span').textContent = found
     ? `${found} pilihan cocok dengan "${query}".`

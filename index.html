@@ -87,6 +87,7 @@
       <nav id="site-nav" class="site-nav" aria-label="Navigasi utama">
         <a href="#home">Beranda</a>
         <a href="#products">Menu</a>
+        <a href="#paket">Paket acara</a>
         <a href="#about">Tentang kami</a>
         <a href="#contact">Kontak</a>
       </nav>
@@ -242,7 +243,7 @@
               </div>
               <div class="card-action"></div>
             </article>
-            <article class="card" data-id="gorengan" data-keywords="gorengan gurih snack" data-name="Gorengan lainnya" data-price="1000">
+            <article class="card" data-id="gorengan" data-no-package data-keywords="gorengan gurih snack" data-name="Gorengan lainnya" data-price="1000">
               <div>
                 <h4>Gorengan lainnya</h4>
                 <p class="card-note">Tulis jenisnya di catatan pesanan</p>
@@ -252,11 +253,29 @@
             </article>
           </div>
 
-          <div class="event-box">
-            <h3>Pesan banyak untuk acara?</h3>
-            <p>Yasinan, arisan, atau acara keluarga. Ceritakan tanggal acara, jumlah tamu, dan kue yang kamu mau. Minimal pesanan Rp&nbsp;50.000, dan pesan paling lambat 1 hari sebelum acara.</p>
-            <a href="#contact" class="btn btn-primary wa-event"><svg class="icon"><use href="#i-chat"/></svg>Tanya pesanan acara</a>
-          </div>
+          <!-- PAKET ACARA
+               Pilihan kue dibuat oleh script.js dari kartu menu di atas.
+               Kartu dengan data-no-package tidak ikut ditawarkan di sini. -->
+          <form id="paket" class="event-box" novalidate>
+            <h3>Paket acara</h3>
+            <p class="event-intro">Untuk yasinan, arisan, atau acara keluarga. Isi jumlah tamu dan pilih kuenya, nanti jumlah dan harganya terhitung sendiri.</p>
+            <div class="field">
+              <label for="guests">Jumlah tamu</label>
+              <input type="number" id="guests" min="1" inputmode="numeric" placeholder="Contoh: 40" aria-describedby="guests-error">
+              <p class="field-error" id="guests-error" hidden></p>
+            </div>
+            <fieldset class="field">
+              <legend>Pilih kue <span>(1 biji per tamu)</span></legend>
+              <div class="picks" aria-describedby="picks-error"></div>
+              <p class="field-error" id="picks-error" hidden></p>
+            </fieldset>
+            <div class="package-total" role="status" hidden>
+              <p><span class="package-count"></span><strong class="package-price"></strong></p>
+              <p class="package-note" hidden></p>
+            </div>
+            <button class="btn btn-primary"><svg class="icon"><use href="#i-bag"/></svg>Masukkan ke keranjang</button>
+            <p class="event-rules">Minimal Rp&nbsp;50.000, dipesan paling lambat 1 hari sebelum acara. Masih bingung? <a class="wa-event">Tanya lewat WhatsApp</a></p>
+          </form>
         </div>
       </div>
     </section>
@@ -340,6 +359,7 @@
           <ul>
             <li><a href="#home">Beranda</a></li>
             <li><a href="#products">Menu</a></li>
+            <li><a href="#paket">Paket acara</a></li>
             <li><a href="#about">Tentang kami</a></li>
             <li><a href="#contact">Kontak</a></li>
           </ul>

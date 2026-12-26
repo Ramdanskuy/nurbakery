@@ -10,6 +10,7 @@ Website usaha kue tradisional rumahan di Belilas. Pengunjung memilih kue, mengis
 
 - **Keranjang belanja** yang tersimpan di browser, jadi isinya tidak hilang saat halaman dimuat ulang.
 - **Pesan lewat WhatsApp:** daftar produk, total, nama, tanggal, jam, dan cara terima (ambil sendiri atau diantar) sudah tersusun di dalam pesan.
+- **Paket acara:** pembeli mengisi jumlah tamu dan memilih kue, lalu jumlah biji dan totalnya terhitung otomatis dan masuk ke keranjang.
 - **Pencarian produk** dengan kata kunci, misalnya "ketan" untuk menemukan jajanan pasar.
 - **Status buka atau tutup** yang mengikuti jam toko dalam WIB.
 - **Aksesibilitas:** perubahan keranjang dibacakan oleh pembaca layar, dan animasi dimatikan jika pengunjung memilih "kurangi gerakan" di perangkatnya.
